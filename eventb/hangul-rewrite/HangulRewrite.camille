@@ -1,0 +1,35 @@
+machine HangulRewrite /* Filler insertion. Pending becomes rewritten. The character sequence is replaced. The offset and the property assignment stay the state the rewrite reads. */
+
+sees SegSyllableRewrite
+
+variables
+  phase /* pending or rewritten. */
+  sequence /* Character sequence. Machine state. */
+  offset /* Offset in that sequence. Machine state. */
+  property /* Property assignment. Machine state. */
+
+invariants
+  @typing_phase phase∈Phase
+  @typing_sequence sequence∈CharacterSequence
+  @typing_offset offset∈Offset
+  @typing_property property∈PropertyAssignment
+
+events
+  event INITIALISATION
+  then
+  @init_phase phase ≔ pending
+  @init_seq sequence ≔ initialSequence
+  @init_off offset ≔ initialOffset
+  @init_prop property ≔ initialProperty
+  end
+
+  event rewrite /* Filler insertion rewrites the sequence and stops. */
+  where
+  @grd_phase phase=pending
+  @grd_covers covers(sequence ↦ offset)=TRUE
+  then
+  @act_phase phase ≔ rewritten
+  @act_seq sequence ≔ insertFillers(sequence ↦ property)
+  end
+
+end

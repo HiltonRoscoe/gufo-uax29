@@ -1,0 +1,25 @@
+context SegSyllableRewrite /* Carriers of the Hangul filler insertion. The character sequence, the offset, and the property assignment are machine state. The produced value is another character sequence. No normalization form is named. */
+
+sets
+  CharacterSequence /* The jamo sequence, then the rewritten sequence. Not a string class. */
+  Offset /* The place in the sequence the rewrite reads. */
+  PropertyAssignment /* The syllable-type assignment. Not a break-value enumeration. */
+  Phase /* pending, then rewritten. */
+
+constants
+  pending
+  rewritten
+  initialSequence
+  initialOffset
+  initialProperty
+  covers
+  insertFillers
+
+axioms
+  @phases partition(Phase,{pending},{rewritten}) /* The rewrite is pending, then rewritten. */
+  @init_seq initialSequence∈CharacterSequence
+  @init_off initialOffset∈Offset
+  @init_prop initialProperty∈PropertyAssignment
+  @covers covers∈CharacterSequence×Offset→BOOL /* The offset lies in the sequence. */
+  @insert insertFillers∈CharacterSequence×PropertyAssignment→CharacterSequence /* Filler insertion produces the rewritten sequence. */
+end

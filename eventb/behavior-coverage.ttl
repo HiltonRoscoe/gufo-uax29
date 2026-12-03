@@ -1,0 +1,607 @@
+@prefix uax29: <https://hiltonroscoe.com/ns/gufo/uax29#> .
+@prefix ebcov: <https://hiltonroscoe.com/ns/gufo/eventb-coverage#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix dc: <http://purl.org/dc/elements/1.1/> .
+
+# Sentences of UAX #29 considered for Rodin.
+# Not part of the reasoned ontology. ontology/segmentation.ttl does not import
+# this document or the vocabulary. Rows name OWL IRIs. They do not owl:imports
+# the segmentation module.
+# The vocabulary is https://hiltonroscoe.com/ns/gufo/eventb-coverage# in HiltonRoscoe/gufo-eventb-coverage.
+# Closure document for a term declared in ontology/segmentation.ttl:
+# https://hiltonroscoe.com/ns/gufo/uax29#segmentation.
+# That document imports the spine. The spine imports gUFO and markup.
+# It does not import the normalization ontology or the character database.
+
+<https://hiltonroscoe.com/ns/gufo/uax29#eventb-coverage> a owl:Ontology ;
+    owl:imports <https://hiltonroscoe.com/ns/gufo/eventb-coverage#> ;
+    dc:title "UAX #29 Event-B coverage"@en ;
+    rdfs:comment "Sentences of Unicode Text Segmentation considered for Rodin. Developments are the directories under eventb/. The closure document for a term declared in this repository is https://hiltonroscoe.com/ns/gufo/uax29#segmentation."@en .
+
+uax29:EventB-grapheme-sequence a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "3-1-1-grapheme-cluster-boundary-rules" ;
+    ebcov:status "context" ;
+    ebcov:rodinComponent "SegGrapheme.buc" ;
+    ebcov:rodinElement "CharacterSequence" ;
+    ebcov:rationale "event: none; carrier: none; class: Transition; claim: character sequence. The set is machine state. This ontology has no string class, and the machine does not import the character database."@en ;
+    rdfs:label "grapheme character sequence"@en .
+
+uax29:EventB-grapheme-offset a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "3-1-1-grapheme-cluster-boundary-rules" ;
+    ebcov:status "context" ;
+    ebcov:rodinComponent "SegGrapheme.buc" ;
+    ebcov:rodinElement "Offset" ;
+    ebcov:rationale "event: none; carrier: none; class: Transition; claim: offset. The set is machine state. It is the place in the sequence where the walk assigns a status."@en ;
+    rdfs:label "grapheme offset"@en .
+
+uax29:EventB-grapheme-property a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "3-1-1-grapheme-cluster-boundary-rules" ;
+    ebcov:status "context" ;
+    ebcov:rodinComponent "SegGrapheme.buc" ;
+    ebcov:rodinElement "PropertyAssignment" ;
+    ebcov:rationale "event: none; carrier: none; class: Transition; claim: property assignment. The set is machine state. It is not a copy of a break-value enumeration, so no value name is added or dropped, and the three value classes stay disjoint in OWL."@en ;
+    rdfs:label "grapheme property assignment"@en .
+
+uax29:EventB-grapheme-status a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "3-1-1-grapheme-cluster-boundary-rules" ;
+    ebcov:status "context" ;
+    ebcov:subject uax29:BoundaryStatus ;
+    ebcov:rodinComponent "SegGrapheme.buc" ;
+    ebcov:rodinElement "BoundaryStatus" ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/uax29#BoundaryStatus; class: Classification; claim: enumeration https://hiltonroscoe.com/ns/gufo/uax29#BoundaryStatus. The constants are break and noBreak and no other. treatAs is not a status."@en ;
+    rdfs:label "grapheme boundary status"@en .
+
+uax29:EventB-grapheme-phase a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "3-1-1-grapheme-cluster-boundary-rules" ;
+    ebcov:status "context" ;
+    ebcov:rodinComponent "SegGrapheme.buc" ;
+    ebcov:rodinElement "phases" ;
+    ebcov:rationale "event: none; carrier: none; class: Transition; claim: phase partition scanning decided. Axiom phases partitions Phase into scanning and decided. The constants are machine state, not a gUFO class."@en ;
+    rdfs:label "grapheme phase"@en .
+
+uax29:EventB-grapheme-decide a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "3-1-1-grapheme-cluster-boundary-rules" ;
+    ebcov:status "context" ;
+    ebcov:subject uax29:BoundaryStatus ;
+    ebcov:rodinComponent "SegGrapheme.buc" ;
+    ebcov:rodinElement "decide" ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/uax29#BoundaryStatus; class: Transition; claim: first match assigns one status. The earliest matching grapheme-cluster rule assigns one status, and the walk stops. The function reads the property assignment and the offset."@en ;
+    rdfs:label "grapheme decision"@en .
+
+uax29:EventB-grapheme-sequence-var a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "3-1-1-grapheme-cluster-boundary-rules" ;
+    ebcov:status "machine" ;
+    ebcov:rodinComponent "GraphemeWalk.bum" ;
+    ebcov:rodinElement "sequence" ;
+    ebcov:rationale "event: none; carrier: none; class: Transition; claim: character sequence variable. Introduced in the machine. Not an imported class."@en ;
+    rdfs:label "grapheme sequence variable"@en .
+
+uax29:EventB-grapheme-offset-var a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "3-1-1-grapheme-cluster-boundary-rules" ;
+    ebcov:status "machine" ;
+    ebcov:rodinComponent "GraphemeWalk.bum" ;
+    ebcov:rodinElement "offset" ;
+    ebcov:rationale "event: none; carrier: none; class: Transition; claim: offset variable. Introduced in the machine. Not an imported class."@en ;
+    rdfs:label "grapheme offset variable"@en .
+
+uax29:EventB-grapheme-property-var a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "3-1-1-grapheme-cluster-boundary-rules" ;
+    ebcov:status "machine" ;
+    ebcov:rodinComponent "GraphemeWalk.bum" ;
+    ebcov:rodinElement "property" ;
+    ebcov:rationale "event: none; carrier: none; class: Transition; claim: property assignment variable. Introduced in the machine. Not an imported class."@en ;
+    rdfs:label "grapheme property variable"@en .
+
+uax29:EventB-grapheme-finish a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "3-1-1-grapheme-cluster-boundary-rules" ;
+    ebcov:status "machine" ;
+    ebcov:subject uax29:BoundaryStatus ;
+    ebcov:rodinComponent "GraphemeWalk.bum" ;
+    ebcov:rodinElement "finish" ;
+    ebcov:guard "phase=scanning" ;
+    ebcov:guard "covers(sequence ↦ offset)=TRUE" ;
+    ebcov:action "phase ≔ decided" ;
+    ebcov:action "mark ≔ decide(property ↦ offset)" ;
+    ebcov:action "offset ≔ boundaryAt(property ↦ offset)" ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/uax29#BoundaryStatus; class: Transition; claim: scanning, after decided. The event reads the character sequence, the offset, and the property assignment, records break or noBreak, and moves the offset to the match. The earliest matching grapheme-cluster rule assigns one status, and the walk stops."@en ;
+    rdfs:label "grapheme walk"@en .
+
+uax29:EventB-grapheme-finish-flag a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "3-1-1-grapheme-cluster-boundary-rules" ;
+    ebcov:status "refinement" ;
+    ebcov:subject uax29:BoundaryStatus ;
+    ebcov:rodinComponent "GraphemeWalk_flag.bum" ;
+    ebcov:rodinElement "finish" ;
+    ebcov:guard "phase=scanning" ;
+    ebcov:guard "covers(sequence ↦ offset)=TRUE" ;
+    ebcov:action "phase ≔ decided" ;
+    ebcov:action "mark ≔ decide(property ↦ offset)" ;
+    ebcov:action "offset ≔ boundaryAt(property ↦ offset)" ;
+    ebcov:action "decidedFlag ≔ TRUE" ;
+    ebcov:refines "finish" ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/uax29#BoundaryStatus; class: Transition; claim: scanning, after decided. The concrete event sets the flag as the phase becomes decided."@en ;
+    rdfs:label "grapheme refinement"@en .
+
+uax29:EventB-grapheme-glue a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "3-1-1-grapheme-cluster-boundary-rules" ;
+    ebcov:status "refinement" ;
+    ebcov:rodinComponent "GraphemeWalk_flag.bum" ;
+    ebcov:rodinElement "glue" ;
+    ebcov:rationale "event: none; carrier: none; class: Transition; claim: phase equals decided exactly when the flag is true. The flag is machine state, not a second status."@en ;
+    rdfs:label "grapheme gluing invariant"@en .
+
+uax29:EventB-grapheme-flagvar a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "3-1-1-grapheme-cluster-boundary-rules" ;
+    ebcov:status "refinement" ;
+    ebcov:rodinComponent "GraphemeWalk_flag.bum" ;
+    ebcov:rodinElement "decidedFlag" ;
+    ebcov:rationale "event: none; carrier: none; class: Transition; claim: flag of a finished walk. The variable is not a gUFO class."@en ;
+    rdfs:label "grapheme flag"@en .
+
+uax29:EventB-word-sequence a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "4-1-1-default-word-boundary-rules" ;
+    ebcov:status "context" ;
+    ebcov:rodinComponent "SegWord.buc" ;
+    ebcov:rodinElement "CharacterSequence" ;
+    ebcov:rationale "event: none; carrier: none; class: Transition; claim: character sequence. The set is machine state. This ontology has no string class, and the machine does not import the character database."@en ;
+    rdfs:label "word character sequence"@en .
+
+uax29:EventB-word-offset a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "4-1-1-default-word-boundary-rules" ;
+    ebcov:status "context" ;
+    ebcov:rodinComponent "SegWord.buc" ;
+    ebcov:rodinElement "Offset" ;
+    ebcov:rationale "event: none; carrier: none; class: Transition; claim: offset. The set is machine state. It is the place in the sequence where the walk assigns a status."@en ;
+    rdfs:label "word offset"@en .
+
+uax29:EventB-word-property a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "4-1-1-default-word-boundary-rules" ;
+    ebcov:status "context" ;
+    ebcov:rodinComponent "SegWord.buc" ;
+    ebcov:rodinElement "PropertyAssignment" ;
+    ebcov:rationale "event: none; carrier: none; class: Transition; claim: property assignment. The set is machine state. It is not a copy of a break-value enumeration, so no value name is added or dropped, and the three value classes stay disjoint in OWL."@en ;
+    rdfs:label "word property assignment"@en .
+
+uax29:EventB-word-status a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "4-1-1-default-word-boundary-rules" ;
+    ebcov:status "context" ;
+    ebcov:subject uax29:BoundaryStatus ;
+    ebcov:rodinComponent "SegWord.buc" ;
+    ebcov:rodinElement "BoundaryStatus" ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/uax29#BoundaryStatus; class: Classification; claim: enumeration https://hiltonroscoe.com/ns/gufo/uax29#BoundaryStatus. The constants are break and noBreak and no other. treatAs is not a status."@en ;
+    rdfs:label "word boundary status"@en .
+
+uax29:EventB-word-phase a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "4-1-1-default-word-boundary-rules" ;
+    ebcov:status "context" ;
+    ebcov:rodinComponent "SegWord.buc" ;
+    ebcov:rodinElement "phases" ;
+    ebcov:rationale "event: none; carrier: none; class: Transition; claim: phase partition scanning decided. Axiom phases partitions Phase into scanning and decided. The constants are machine state, not a gUFO class."@en ;
+    rdfs:label "word phase"@en .
+
+uax29:EventB-word-decide a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "4-1-1-default-word-boundary-rules" ;
+    ebcov:status "context" ;
+    ebcov:subject uax29:BoundaryStatus ;
+    ebcov:rodinComponent "SegWord.buc" ;
+    ebcov:rodinElement "decide" ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/uax29#BoundaryStatus; class: Transition; claim: first match assigns one status. The earliest matching word-boundary rule, including a rule macro, assigns one status, and the walk stops. The function reads the property assignment and the offset."@en ;
+    rdfs:label "word decision"@en .
+
+uax29:EventB-word-sequence-var a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "4-1-1-default-word-boundary-rules" ;
+    ebcov:status "machine" ;
+    ebcov:rodinComponent "WordWalk.bum" ;
+    ebcov:rodinElement "sequence" ;
+    ebcov:rationale "event: none; carrier: none; class: Transition; claim: character sequence variable. Introduced in the machine. Not an imported class."@en ;
+    rdfs:label "word sequence variable"@en .
+
+uax29:EventB-word-offset-var a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "4-1-1-default-word-boundary-rules" ;
+    ebcov:status "machine" ;
+    ebcov:rodinComponent "WordWalk.bum" ;
+    ebcov:rodinElement "offset" ;
+    ebcov:rationale "event: none; carrier: none; class: Transition; claim: offset variable. Introduced in the machine. Not an imported class."@en ;
+    rdfs:label "word offset variable"@en .
+
+uax29:EventB-word-property-var a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "4-1-1-default-word-boundary-rules" ;
+    ebcov:status "machine" ;
+    ebcov:rodinComponent "WordWalk.bum" ;
+    ebcov:rodinElement "property" ;
+    ebcov:rationale "event: none; carrier: none; class: Transition; claim: property assignment variable. Introduced in the machine. Not an imported class."@en ;
+    rdfs:label "word property variable"@en .
+
+uax29:EventB-word-finish a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "4-1-1-default-word-boundary-rules" ;
+    ebcov:status "machine" ;
+    ebcov:subject uax29:BoundaryStatus ;
+    ebcov:rodinComponent "WordWalk.bum" ;
+    ebcov:rodinElement "finish" ;
+    ebcov:guard "phase=scanning" ;
+    ebcov:guard "covers(sequence ↦ offset)=TRUE" ;
+    ebcov:action "phase ≔ decided" ;
+    ebcov:action "mark ≔ decide(property ↦ offset)" ;
+    ebcov:action "offset ≔ boundaryAt(property ↦ offset)" ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/uax29#BoundaryStatus; class: Transition; claim: scanning, after decided. The event reads the character sequence, the offset, and the property assignment, records break or noBreak, and moves the offset to the match. The earliest matching word-boundary rule, including a rule macro, assigns one status, and the walk stops."@en ;
+    rdfs:label "word walk"@en .
+
+uax29:EventB-word-finish-flag a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "4-1-1-default-word-boundary-rules" ;
+    ebcov:status "refinement" ;
+    ebcov:subject uax29:BoundaryStatus ;
+    ebcov:rodinComponent "WordWalk_flag.bum" ;
+    ebcov:rodinElement "finish" ;
+    ebcov:guard "phase=scanning" ;
+    ebcov:guard "covers(sequence ↦ offset)=TRUE" ;
+    ebcov:action "phase ≔ decided" ;
+    ebcov:action "mark ≔ decide(property ↦ offset)" ;
+    ebcov:action "offset ≔ boundaryAt(property ↦ offset)" ;
+    ebcov:action "decidedFlag ≔ TRUE" ;
+    ebcov:refines "finish" ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/uax29#BoundaryStatus; class: Transition; claim: scanning, after decided. The concrete event sets the flag as the phase becomes decided."@en ;
+    rdfs:label "word refinement"@en .
+
+uax29:EventB-word-glue a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "4-1-1-default-word-boundary-rules" ;
+    ebcov:status "refinement" ;
+    ebcov:rodinComponent "WordWalk_flag.bum" ;
+    ebcov:rodinElement "glue" ;
+    ebcov:rationale "event: none; carrier: none; class: Transition; claim: phase equals decided exactly when the flag is true. The flag is machine state, not a second status."@en ;
+    rdfs:label "word gluing invariant"@en .
+
+uax29:EventB-word-flagvar a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "4-1-1-default-word-boundary-rules" ;
+    ebcov:status "refinement" ;
+    ebcov:rodinComponent "WordWalk_flag.bum" ;
+    ebcov:rodinElement "decidedFlag" ;
+    ebcov:rationale "event: none; carrier: none; class: Transition; claim: flag of a finished walk. The variable is not a gUFO class."@en ;
+    rdfs:label "word flag"@en .
+
+uax29:EventB-sentence-sequence a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "5-1-1-sentence-boundary-rules" ;
+    ebcov:status "context" ;
+    ebcov:rodinComponent "SegSentence.buc" ;
+    ebcov:rodinElement "CharacterSequence" ;
+    ebcov:rationale "event: none; carrier: none; class: Transition; claim: character sequence. The set is machine state. This ontology has no string class, and the machine does not import the character database."@en ;
+    rdfs:label "sentence character sequence"@en .
+
+uax29:EventB-sentence-offset a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "5-1-1-sentence-boundary-rules" ;
+    ebcov:status "context" ;
+    ebcov:rodinComponent "SegSentence.buc" ;
+    ebcov:rodinElement "Offset" ;
+    ebcov:rationale "event: none; carrier: none; class: Transition; claim: offset. The set is machine state. It is the place in the sequence where the walk assigns a status."@en ;
+    rdfs:label "sentence offset"@en .
+
+uax29:EventB-sentence-property a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "5-1-1-sentence-boundary-rules" ;
+    ebcov:status "context" ;
+    ebcov:rodinComponent "SegSentence.buc" ;
+    ebcov:rodinElement "PropertyAssignment" ;
+    ebcov:rationale "event: none; carrier: none; class: Transition; claim: property assignment. The set is machine state. It is not a copy of a break-value enumeration, so no value name is added or dropped, and the three value classes stay disjoint in OWL."@en ;
+    rdfs:label "sentence property assignment"@en .
+
+uax29:EventB-sentence-status a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "5-1-1-sentence-boundary-rules" ;
+    ebcov:status "context" ;
+    ebcov:subject uax29:BoundaryStatus ;
+    ebcov:rodinComponent "SegSentence.buc" ;
+    ebcov:rodinElement "BoundaryStatus" ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/uax29#BoundaryStatus; class: Classification; claim: enumeration https://hiltonroscoe.com/ns/gufo/uax29#BoundaryStatus. The constants are break and noBreak and no other. treatAs is not a status."@en ;
+    rdfs:label "sentence boundary status"@en .
+
+uax29:EventB-sentence-phase a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "5-1-1-sentence-boundary-rules" ;
+    ebcov:status "context" ;
+    ebcov:rodinComponent "SegSentence.buc" ;
+    ebcov:rodinElement "phases" ;
+    ebcov:rationale "event: none; carrier: none; class: Transition; claim: phase partition scanning decided. Axiom phases partitions Phase into scanning and decided. The constants are machine state, not a gUFO class."@en ;
+    rdfs:label "sentence phase"@en .
+
+uax29:EventB-sentence-decide a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "5-1-1-sentence-boundary-rules" ;
+    ebcov:status "context" ;
+    ebcov:subject uax29:BoundaryStatus ;
+    ebcov:rodinComponent "SegSentence.buc" ;
+    ebcov:rodinElement "decide" ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/uax29#BoundaryStatus; class: Transition; claim: first match assigns one status. The earliest matching sentence-boundary rule, including a rule macro, assigns one status, and the walk stops. The function reads the property assignment and the offset."@en ;
+    rdfs:label "sentence decision"@en .
+
+uax29:EventB-sentence-sequence-var a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "5-1-1-sentence-boundary-rules" ;
+    ebcov:status "machine" ;
+    ebcov:rodinComponent "SentenceWalk.bum" ;
+    ebcov:rodinElement "sequence" ;
+    ebcov:rationale "event: none; carrier: none; class: Transition; claim: character sequence variable. Introduced in the machine. Not an imported class."@en ;
+    rdfs:label "sentence sequence variable"@en .
+
+uax29:EventB-sentence-offset-var a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "5-1-1-sentence-boundary-rules" ;
+    ebcov:status "machine" ;
+    ebcov:rodinComponent "SentenceWalk.bum" ;
+    ebcov:rodinElement "offset" ;
+    ebcov:rationale "event: none; carrier: none; class: Transition; claim: offset variable. Introduced in the machine. Not an imported class."@en ;
+    rdfs:label "sentence offset variable"@en .
+
+uax29:EventB-sentence-property-var a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "5-1-1-sentence-boundary-rules" ;
+    ebcov:status "machine" ;
+    ebcov:rodinComponent "SentenceWalk.bum" ;
+    ebcov:rodinElement "property" ;
+    ebcov:rationale "event: none; carrier: none; class: Transition; claim: property assignment variable. Introduced in the machine. Not an imported class."@en ;
+    rdfs:label "sentence property variable"@en .
+
+uax29:EventB-sentence-finish a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "5-1-1-sentence-boundary-rules" ;
+    ebcov:status "machine" ;
+    ebcov:subject uax29:BoundaryStatus ;
+    ebcov:rodinComponent "SentenceWalk.bum" ;
+    ebcov:rodinElement "finish" ;
+    ebcov:guard "phase=scanning" ;
+    ebcov:guard "covers(sequence ↦ offset)=TRUE" ;
+    ebcov:action "phase ≔ decided" ;
+    ebcov:action "mark ≔ decide(property ↦ offset)" ;
+    ebcov:action "offset ≔ boundaryAt(property ↦ offset)" ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/uax29#BoundaryStatus; class: Transition; claim: scanning, after decided. The event reads the character sequence, the offset, and the property assignment, records break or noBreak, and moves the offset to the match. The earliest matching sentence-boundary rule, including a rule macro, assigns one status, and the walk stops."@en ;
+    rdfs:label "sentence walk"@en .
+
+uax29:EventB-sentence-finish-flag a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "5-1-1-sentence-boundary-rules" ;
+    ebcov:status "refinement" ;
+    ebcov:subject uax29:BoundaryStatus ;
+    ebcov:rodinComponent "SentenceWalk_flag.bum" ;
+    ebcov:rodinElement "finish" ;
+    ebcov:guard "phase=scanning" ;
+    ebcov:guard "covers(sequence ↦ offset)=TRUE" ;
+    ebcov:action "phase ≔ decided" ;
+    ebcov:action "mark ≔ decide(property ↦ offset)" ;
+    ebcov:action "offset ≔ boundaryAt(property ↦ offset)" ;
+    ebcov:action "decidedFlag ≔ TRUE" ;
+    ebcov:refines "finish" ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/uax29#BoundaryStatus; class: Transition; claim: scanning, after decided. The concrete event sets the flag as the phase becomes decided."@en ;
+    rdfs:label "sentence refinement"@en .
+
+uax29:EventB-sentence-glue a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "5-1-1-sentence-boundary-rules" ;
+    ebcov:status "refinement" ;
+    ebcov:rodinComponent "SentenceWalk_flag.bum" ;
+    ebcov:rodinElement "glue" ;
+    ebcov:rationale "event: none; carrier: none; class: Transition; claim: phase equals decided exactly when the flag is true. The flag is machine state, not a second status."@en ;
+    rdfs:label "sentence gluing invariant"@en .
+
+uax29:EventB-sentence-flagvar a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "5-1-1-sentence-boundary-rules" ;
+    ebcov:status "refinement" ;
+    ebcov:rodinComponent "SentenceWalk_flag.bum" ;
+    ebcov:rodinElement "decidedFlag" ;
+    ebcov:rationale "event: none; carrier: none; class: Transition; claim: flag of a finished walk. The variable is not a gUFO class."@en ;
+    rdfs:label "sentence flag"@en .
+
+uax29:EventB-hangul-sequence a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "8-hangul-syllable-boundary-determination" ;
+    ebcov:status "context" ;
+    ebcov:rodinComponent "SegHangul.buc" ;
+    ebcov:rodinElement "CharacterSequence" ;
+    ebcov:rationale "event: none; carrier: none; class: Transition; claim: character sequence. The set is machine state. This ontology has no string class, and the machine does not import the character database."@en ;
+    rdfs:label "hangul character sequence"@en .
+
+uax29:EventB-hangul-offset a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "8-hangul-syllable-boundary-determination" ;
+    ebcov:status "context" ;
+    ebcov:rodinComponent "SegHangul.buc" ;
+    ebcov:rodinElement "Offset" ;
+    ebcov:rationale "event: none; carrier: none; class: Transition; claim: offset. The set is machine state. It is the place in the sequence where the walk assigns a status."@en ;
+    rdfs:label "hangul offset"@en .
+
+uax29:EventB-hangul-property a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "8-hangul-syllable-boundary-determination" ;
+    ebcov:status "context" ;
+    ebcov:rodinComponent "SegHangul.buc" ;
+    ebcov:rodinElement "PropertyAssignment" ;
+    ebcov:rationale "event: none; carrier: none; class: Transition; claim: property assignment. The set is machine state. It is not a copy of a break-value enumeration, so no value name is added or dropped, and the three value classes stay disjoint in OWL."@en ;
+    rdfs:label "hangul property assignment"@en .
+
+uax29:EventB-hangul-status a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "8-hangul-syllable-boundary-determination" ;
+    ebcov:status "context" ;
+    ebcov:subject uax29:BoundaryStatus ;
+    ebcov:rodinComponent "SegHangul.buc" ;
+    ebcov:rodinElement "BoundaryStatus" ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/uax29#BoundaryStatus; class: Classification; claim: enumeration https://hiltonroscoe.com/ns/gufo/uax29#BoundaryStatus. The constants are break and noBreak and no other. treatAs is not a status."@en ;
+    rdfs:label "hangul boundary status"@en .
+
+uax29:EventB-hangul-phase a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "8-hangul-syllable-boundary-determination" ;
+    ebcov:status "context" ;
+    ebcov:rodinComponent "SegHangul.buc" ;
+    ebcov:rodinElement "phases" ;
+    ebcov:rationale "event: none; carrier: none; class: Transition; claim: phase partition scanning decided. Axiom phases partitions Phase into scanning and decided. The constants are machine state, not a gUFO class."@en ;
+    rdfs:label "hangul phase"@en .
+
+uax29:EventB-hangul-decide a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "8-hangul-syllable-boundary-determination" ;
+    ebcov:status "context" ;
+    ebcov:subject uax29:BoundaryStatus ;
+    ebcov:rodinComponent "SegHangul.buc" ;
+    ebcov:rodinElement "decide" ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/uax29#BoundaryStatus; class: Transition; claim: first match assigns one status. The earliest matching cell of the syllable-type table assigns one status, and the walk stops. The function reads the property assignment and the offset."@en ;
+    rdfs:label "hangul decision"@en .
+
+uax29:EventB-hangul-sequence-var a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "8-hangul-syllable-boundary-determination" ;
+    ebcov:status "machine" ;
+    ebcov:rodinComponent "HangulWalk.bum" ;
+    ebcov:rodinElement "sequence" ;
+    ebcov:rationale "event: none; carrier: none; class: Transition; claim: character sequence variable. Introduced in the machine. Not an imported class."@en ;
+    rdfs:label "hangul sequence variable"@en .
+
+uax29:EventB-hangul-offset-var a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "8-hangul-syllable-boundary-determination" ;
+    ebcov:status "machine" ;
+    ebcov:rodinComponent "HangulWalk.bum" ;
+    ebcov:rodinElement "offset" ;
+    ebcov:rationale "event: none; carrier: none; class: Transition; claim: offset variable. Introduced in the machine. Not an imported class."@en ;
+    rdfs:label "hangul offset variable"@en .
+
+uax29:EventB-hangul-property-var a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "8-hangul-syllable-boundary-determination" ;
+    ebcov:status "machine" ;
+    ebcov:rodinComponent "HangulWalk.bum" ;
+    ebcov:rodinElement "property" ;
+    ebcov:rationale "event: none; carrier: none; class: Transition; claim: property assignment variable. Introduced in the machine. Not an imported class."@en ;
+    rdfs:label "hangul property variable"@en .
+
+uax29:EventB-hangul-finish a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "8-hangul-syllable-boundary-determination" ;
+    ebcov:status "machine" ;
+    ebcov:subject uax29:BoundaryStatus ;
+    ebcov:rodinComponent "HangulWalk.bum" ;
+    ebcov:rodinElement "finish" ;
+    ebcov:guard "phase=scanning" ;
+    ebcov:guard "covers(sequence ↦ offset)=TRUE" ;
+    ebcov:action "phase ≔ decided" ;
+    ebcov:action "mark ≔ decide(property ↦ offset)" ;
+    ebcov:action "offset ≔ boundaryAt(property ↦ offset)" ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/uax29#BoundaryStatus; class: Transition; claim: scanning, after decided. The event reads the character sequence, the offset, and the property assignment, records break or noBreak, and moves the offset to the match. The earliest matching cell of the syllable-type table assigns one status, and the walk stops."@en ;
+    rdfs:label "hangul walk"@en .
+
+uax29:EventB-hangul-finish-flag a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "8-hangul-syllable-boundary-determination" ;
+    ebcov:status "refinement" ;
+    ebcov:subject uax29:BoundaryStatus ;
+    ebcov:rodinComponent "HangulWalk_flag.bum" ;
+    ebcov:rodinElement "finish" ;
+    ebcov:guard "phase=scanning" ;
+    ebcov:guard "covers(sequence ↦ offset)=TRUE" ;
+    ebcov:action "phase ≔ decided" ;
+    ebcov:action "mark ≔ decide(property ↦ offset)" ;
+    ebcov:action "offset ≔ boundaryAt(property ↦ offset)" ;
+    ebcov:action "decidedFlag ≔ TRUE" ;
+    ebcov:refines "finish" ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/uax29#BoundaryStatus; class: Transition; claim: scanning, after decided. The concrete event sets the flag as the phase becomes decided."@en ;
+    rdfs:label "hangul refinement"@en .
+
+uax29:EventB-hangul-glue a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "8-hangul-syllable-boundary-determination" ;
+    ebcov:status "refinement" ;
+    ebcov:rodinComponent "HangulWalk_flag.bum" ;
+    ebcov:rodinElement "glue" ;
+    ebcov:rationale "event: none; carrier: none; class: Transition; claim: phase equals decided exactly when the flag is true. The flag is machine state, not a second status."@en ;
+    rdfs:label "hangul gluing invariant"@en .
+
+uax29:EventB-hangul-flagvar a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "8-hangul-syllable-boundary-determination" ;
+    ebcov:status "refinement" ;
+    ebcov:rodinComponent "HangulWalk_flag.bum" ;
+    ebcov:rodinElement "decidedFlag" ;
+    ebcov:rationale "event: none; carrier: none; class: Transition; claim: flag of a finished walk. The variable is not a gUFO class."@en ;
+    rdfs:label "hangul flag"@en .
+
+uax29:EventB-rewrite-sequence a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "8-2-transforming-into-standard-korean-syllables" ;
+    ebcov:status "context" ;
+    ebcov:rodinComponent "SegSyllableRewrite.buc" ;
+    ebcov:rodinElement "CharacterSequence" ;
+    ebcov:rationale "event: none; carrier: none; class: Transition; claim: character sequence. The set is machine state. The rewrite replaces one sequence with another. This ontology has no string class."@en ;
+    rdfs:label "rewrite character sequence"@en .
+
+uax29:EventB-rewrite-offset a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "8-2-transforming-into-standard-korean-syllables" ;
+    ebcov:status "context" ;
+    ebcov:rodinComponent "SegSyllableRewrite.buc" ;
+    ebcov:rodinElement "Offset" ;
+    ebcov:rationale "event: none; carrier: none; class: Transition; claim: offset. The set is machine state. It is the place in the sequence the rewrite reads."@en ;
+    rdfs:label "rewrite offset"@en .
+
+uax29:EventB-rewrite-property a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "8-2-transforming-into-standard-korean-syllables" ;
+    ebcov:status "context" ;
+    ebcov:rodinComponent "SegSyllableRewrite.buc" ;
+    ebcov:rodinElement "PropertyAssignment" ;
+    ebcov:rationale "event: none; carrier: none; class: Transition; claim: property assignment. The set is machine state. It is the syllable-type assignment. It is not a copy of the grapheme-cluster value enumeration."@en ;
+    rdfs:label "rewrite property assignment"@en .
+
+uax29:EventB-rewrite-phase a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "8-2-transforming-into-standard-korean-syllables" ;
+    ebcov:status "context" ;
+    ebcov:rodinComponent "SegSyllableRewrite.buc" ;
+    ebcov:rodinElement "phases" ;
+    ebcov:rationale "event: none; carrier: none; class: Transition; claim: phase partition pending rewritten. Axiom phases partitions Phase into pending and rewritten. The constants are machine state, not a gUFO class."@en ;
+    rdfs:label "rewrite phase"@en .
+
+uax29:EventB-rewrite-insert a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "8-2-transforming-into-standard-korean-syllables" ;
+    ebcov:status "context" ;
+    ebcov:rodinComponent "SegSyllableRewrite.buc" ;
+    ebcov:rodinElement "insert" ;
+    ebcov:rationale "event: none; carrier: none; class: Transition; claim: filler insertion. The function replaces a character sequence, using the property assignment, with the rewritten sequence. No normalization form is named."@en ;
+    rdfs:label "filler insertion"@en .
+
+uax29:EventB-rewrite-sequence-var a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "8-2-transforming-into-standard-korean-syllables" ;
+    ebcov:status "machine" ;
+    ebcov:rodinComponent "HangulRewrite.bum" ;
+    ebcov:rodinElement "sequence" ;
+    ebcov:rationale "event: none; carrier: none; class: Transition; claim: character sequence variable. Introduced in the machine. The rewrite assigns it."@en ;
+    rdfs:label "rewrite sequence variable"@en .
+
+uax29:EventB-rewrite-offset-var a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "8-2-transforming-into-standard-korean-syllables" ;
+    ebcov:status "machine" ;
+    ebcov:rodinComponent "HangulRewrite.bum" ;
+    ebcov:rodinElement "offset" ;
+    ebcov:rationale "event: none; carrier: none; class: Transition; claim: offset variable. Introduced in the machine. Not an imported class."@en ;
+    rdfs:label "rewrite offset variable"@en .
+
+uax29:EventB-rewrite-property-var a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "8-2-transforming-into-standard-korean-syllables" ;
+    ebcov:status "machine" ;
+    ebcov:rodinComponent "HangulRewrite.bum" ;
+    ebcov:rodinElement "property" ;
+    ebcov:rationale "event: none; carrier: none; class: Transition; claim: property assignment variable. Introduced in the machine. Not an imported class."@en ;
+    rdfs:label "rewrite property variable"@en .
+
+uax29:EventB-rewrite a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "8-2-transforming-into-standard-korean-syllables" ;
+    ebcov:status "machine" ;
+    ebcov:rodinComponent "HangulRewrite.bum" ;
+    ebcov:rodinElement "rewrite" ;
+    ebcov:guard "phase=pending" ;
+    ebcov:guard "covers(sequence ↦ offset)=TRUE" ;
+    ebcov:action "phase ≔ rewritten" ;
+    ebcov:action "sequence ≔ insertFillers(sequence ↦ property)" ;
+    ebcov:rationale "event: none; carrier: none; class: Transition; claim: pending, after rewritten. Filler insertion replaces the character sequence. The offset and the property assignment are state the event reads. No normalization form is named."@en ;
+    rdfs:label "Hangul syllable rewrite"@en .
+
+uax29:EventB-rewrite-flag a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "8-2-transforming-into-standard-korean-syllables" ;
+    ebcov:status "refinement" ;
+    ebcov:rodinComponent "HangulRewrite_flag.bum" ;
+    ebcov:rodinElement "rewrite" ;
+    ebcov:guard "phase=pending" ;
+    ebcov:guard "covers(sequence ↦ offset)=TRUE" ;
+    ebcov:action "phase ≔ rewritten" ;
+    ebcov:action "sequence ≔ insertFillers(sequence ↦ property)" ;
+    ebcov:action "rewrittenFlag ≔ TRUE" ;
+    ebcov:refines "rewrite" ;
+    ebcov:rationale "event: none; carrier: none; class: Transition; claim: pending, after rewritten. The concrete event sets the flag as the phase becomes rewritten."@en ;
+    rdfs:label "rewrite refinement"@en .
+
+uax29:EventB-rewrite-glue a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "8-2-transforming-into-standard-korean-syllables" ;
+    ebcov:status "refinement" ;
+    ebcov:rodinComponent "HangulRewrite_flag.bum" ;
+    ebcov:rodinElement "glue" ;
+    ebcov:rationale "event: none; carrier: none; class: Transition; claim: phase equals rewritten exactly when the flag is true. The flag is machine state, not a string class."@en ;
+    rdfs:label "rewrite gluing invariant"@en .
+
+uax29:EventB-rewrite-flagvar a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "8-2-transforming-into-standard-korean-syllables" ;
+    ebcov:status "refinement" ;
+    ebcov:rodinComponent "HangulRewrite_flag.bum" ;
+    ebcov:rodinElement "rewrittenFlag" ;
+    ebcov:rationale "event: none; carrier: none; class: Transition; claim: flag of a rewritten sequence. The variable is not a gUFO class."@en ;
+    rdfs:label "rewrite flag"@en .
+

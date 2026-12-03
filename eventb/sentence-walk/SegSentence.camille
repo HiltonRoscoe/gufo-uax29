@@ -1,0 +1,33 @@
+context SegSentence /* Carriers of one sentence boundary walk. The character sequence, the offset, and the property assignment are machine state. They are not classes of this ontology. BoundaryStatus is break and noBreak and no other. Phase names are machine state. */
+
+sets
+  CharacterSequence /* The text the walk reads. Not a string class. */
+  Offset /* The place in the sequence where a status is assigned. */
+  PropertyAssignment /* The assignment the walk reads. Not a break-value enumeration. */
+  BoundaryStatus /* The two status individuals. treatAs is not a member. */
+  Phase /* scanning, then decided. */
+
+constants
+  break
+  noBreak
+  scanning
+  decided
+  initialSequence
+  initialOffset
+  initialProperty
+  initialMark
+  covers
+  decide
+  boundaryAt
+
+axioms
+  @statuses partition(BoundaryStatus,{break},{noBreak}) /* break and noBreak, and no third status. */
+  @phases partition(Phase,{scanning},{decided}) /* The walk is scanning, then decided. */
+  @init_seq initialSequence∈CharacterSequence
+  @init_off initialOffset∈Offset
+  @init_prop initialProperty∈PropertyAssignment
+  @init_mark initialMark∈BoundaryStatus
+  @covers covers∈CharacterSequence×Offset→BOOL /* The offset lies in the sequence. */
+  @decide decide∈PropertyAssignment×Offset→BoundaryStatus /* The earliest matching rule assigns one status, and the walk stops. */
+  @boundary boundaryAt∈PropertyAssignment×Offset→Offset /* The offset of that match. */
+end
