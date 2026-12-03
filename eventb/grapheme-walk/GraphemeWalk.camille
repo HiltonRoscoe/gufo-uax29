@@ -1,0 +1,39 @@
+machine GraphemeWalk /* One grapheme-cluster boundary walk. The rules are the extended grapheme-cluster rules in table order. Scanning becomes decided. The status is break or noBreak. The offset moves to the match. */
+
+sees SegGrapheme
+
+variables
+  phase /* scanning or decided. */
+  sequence /* Character sequence. Machine state. */
+  offset /* Offset in that sequence. Machine state. */
+  property /* Property assignment. Machine state. */
+  mark /* Boundary status after the walk. */
+
+invariants
+  @typing_phase phase∈Phase
+  @typing_sequence sequence∈CharacterSequence
+  @typing_offset offset∈Offset
+  @typing_property property∈PropertyAssignment
+  @typing_mark mark∈BoundaryStatus
+
+events
+  event INITIALISATION
+  then
+  @init_phase phase ≔ scanning
+  @init_seq sequence ≔ initialSequence
+  @init_off offset ≔ initialOffset
+  @init_prop property ≔ initialProperty
+  @init_mark mark ≔ initialMark
+  end
+
+  event finish /* The ordered walk assigns one status at the offset and stops. */
+  where
+  @grd_phase phase=scanning
+  @grd_covers covers(sequence ↦ offset)=TRUE
+  then
+  @act_phase phase ≔ decided
+  @act_mark mark ≔ decide(property ↦ offset)
+  @act_off offset ≔ boundaryAt(property ↦ offset)
+  end
+
+end

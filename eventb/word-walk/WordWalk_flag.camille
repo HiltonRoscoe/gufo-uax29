@@ -1,0 +1,47 @@
+machine WordWalk_flag /* Superposition. The abstract variables are retained. decidedFlag is the machine view of the walk having stopped. The gluing invariant is phase = decided exactly when decidedFlag is TRUE. */
+
+refines WordWalk
+
+sees SegWord
+
+variables
+  phase /* Retained from WordWalk. */
+  sequence /* Retained from WordWalk. */
+  offset /* Retained from WordWalk. */
+  property /* Retained from WordWalk. */
+  mark /* Retained from WordWalk. */
+  decidedFlag /* The walk has stopped. Not a new OWL class. */
+
+invariants
+  @typing_phase phase∈Phase
+  @typing_sequence sequence∈CharacterSequence
+  @typing_offset offset∈Offset
+  @typing_property property∈PropertyAssignment
+  @typing_mark mark∈BoundaryStatus
+  @typing_flag decidedFlag∈BOOL
+  @glue phase=decided⇔decidedFlag=TRUE /* Gluing invariant. */
+
+events
+  event INITIALISATION
+  then
+  @init_phase phase ≔ scanning
+  @init_seq sequence ≔ initialSequence
+  @init_off offset ≔ initialOffset
+  @init_prop property ≔ initialProperty
+  @init_mark mark ≔ initialMark
+  @init_flag decidedFlag ≔ FALSE
+  end
+
+  event finish /* Same guards as the abstract event. Sets the flag as the phase becomes decided. */
+  refines finish
+  where
+  @grd_phase phase=scanning
+  @grd_covers covers(sequence ↦ offset)=TRUE
+  then
+  @act_phase phase ≔ decided
+  @act_mark mark ≔ decide(property ↦ offset)
+  @act_off offset ≔ boundaryAt(property ↦ offset)
+  @act_flag decidedFlag ≔ TRUE
+  end
+
+end

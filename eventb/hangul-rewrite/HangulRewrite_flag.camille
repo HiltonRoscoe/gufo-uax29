@@ -1,0 +1,43 @@
+machine HangulRewrite_flag /* Superposition. The abstract variables are retained. rewrittenFlag is the machine view of the sequence having been rewritten. The gluing invariant is phase = rewritten exactly when rewrittenFlag is TRUE. */
+
+refines HangulRewrite
+
+sees SegSyllableRewrite
+
+variables
+  phase /* Retained from HangulRewrite. */
+  sequence /* Retained from HangulRewrite. */
+  offset /* Retained from HangulRewrite. */
+  property /* Retained from HangulRewrite. */
+  rewrittenFlag /* The sequence has been rewritten. Not a new OWL class. */
+
+invariants
+  @typing_phase phase∈Phase
+  @typing_sequence sequence∈CharacterSequence
+  @typing_offset offset∈Offset
+  @typing_property property∈PropertyAssignment
+  @typing_flag rewrittenFlag∈BOOL
+  @glue phase=rewritten⇔rewrittenFlag=TRUE /* Gluing invariant. */
+
+events
+  event INITIALISATION
+  then
+  @init_phase phase ≔ pending
+  @init_seq sequence ≔ initialSequence
+  @init_off offset ≔ initialOffset
+  @init_prop property ≔ initialProperty
+  @init_flag rewrittenFlag ≔ FALSE
+  end
+
+  event rewrite /* Same guards as the abstract event. Sets the flag as the phase becomes rewritten. */
+  refines rewrite
+  where
+  @grd_phase phase=pending
+  @grd_covers covers(sequence ↦ offset)=TRUE
+  then
+  @act_phase phase ≔ rewritten
+  @act_seq sequence ≔ insertFillers(sequence ↦ property)
+  @act_flag rewrittenFlag ≔ TRUE
+  end
+
+end
