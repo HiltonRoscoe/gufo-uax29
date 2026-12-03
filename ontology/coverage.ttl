@@ -1,0 +1,74 @@
+@prefix uax29: <https://hiltonroscoe.com/ns/gufo/uax29#> .
+@prefix cov: <https://hiltonroscoe.com/ns/gufo/coverage#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix dc: <http://purl.org/dc/elements/1.1/> .
+
+<https://hiltonroscoe.com/ns/gufo/uax29#coverage> a owl:Ontology ;
+    dc:title "gUFO-Unicode Text Segmentation clause coverage"@en ;
+    rdfs:comment "One registry entry per manifest leaf. Terms are https://hiltonroscoe.com/ns/gufo/coverage#. Not part of the reasoned ontology."@en .
+
+uax29:Coverage-1-1-notation a cov:ClauseCoverage ;
+    cov:clauseNumber "1-1-notation" ;
+    cov:status "encoded" ;
+    cov:addressedBy uax29:BoundarySymbol , uax29:BoundaryAnchor .
+
+uax29:Coverage-1-2-rule-constraints a cov:ClauseCoverage ;
+    cov:clauseNumber "1-2-rule-constraints" ;
+    cov:status "encoded" ;
+    cov:addressedBy uax29:RuleConstraint .
+
+uax29:Coverage-2-conformance a cov:ClauseCoverage ;
+    cov:clauseNumber "2-conformance" ;
+    cov:status "encoded" ;
+    cov:addressedBy uax29:SegmentationBoundary , uax29:ConformanceAlternative .
+
+uax29:Coverage-3-grapheme-cluster-boundaries a cov:ClauseCoverage ;
+    cov:clauseNumber "3-grapheme-cluster-boundaries" ;
+    cov:status "encoded" ;
+    cov:addressedBy uax29:GraphemeClusterVariant .
+
+uax29:Coverage-3-1-default-grapheme-cluster-boundary-specification a cov:ClauseCoverage ;
+    cov:clauseNumber "3-1-default-grapheme-cluster-boundary-specification" ;
+    cov:status "encoded" ;
+    cov:addressedBy uax29:GraphemeClusterBreakValue .
+
+uax29:Coverage-3-1-1-grapheme-cluster-boundary-rules a cov:ClauseCoverage ;
+    cov:clauseNumber "3-1-1-grapheme-cluster-boundary-rules" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "Rules GB1 through GB999 are an ordered walk. Each step reads a grapheme-cluster break value from the Unicode 18.0.0 property file and stops at the first match. OWL 2 DL cannot state that walk over the character database." .
+
+uax29:Coverage-4-1-default-word-boundary-specification a cov:ClauseCoverage ;
+    cov:clauseNumber "4-1-default-word-boundary-specification" ;
+    cov:status "encoded" ;
+    cov:addressedBy uax29:WordBreakValue .
+
+uax29:Coverage-4-1-1-default-word-boundary-rules a cov:ClauseCoverage ;
+    cov:clauseNumber "4-1-1-default-word-boundary-rules" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "Rules WB1 through WB999, including the rule macros of that table, are an ordered walk over word-break values from the Unicode 18.0.0 property file. OWL 2 DL cannot state that walk." .
+
+uax29:Coverage-5-1-default-sentence-boundary-specification a cov:ClauseCoverage ;
+    cov:clauseNumber "5-1-default-sentence-boundary-specification" ;
+    cov:status "encoded" ;
+    cov:addressedBy uax29:SentenceBreakValue .
+
+uax29:Coverage-5-1-1-sentence-boundary-rules a cov:ClauseCoverage ;
+    cov:clauseNumber "5-1-1-sentence-boundary-rules" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "Rules SB1 through SB998, including the paragraph-separator and ambiguous-terminator macros, are an ordered walk over sentence-break values from the Unicode 18.0.0 property file. OWL 2 DL cannot state that walk." .
+
+uax29:Coverage-8-hangul-syllable-boundary-determination a cov:ClauseCoverage ;
+    cov:clauseNumber "8-hangul-syllable-boundary-determination" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "The Hangul no-break table is a relation on Hangul_Syllable_Type values taken from the character database. OWL 2 DL cannot state which pairs of code points that table forbids." .
+
+uax29:Coverage-8-1-standard-korean-syllables a cov:ClauseCoverage ;
+    cov:clauseNumber "8-1-standard-korean-syllables" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "A standard Korean syllable is a pattern of syllable-type values, or a sequence that is canonically equivalent. Canonical equivalence is the cited normalization annex, which this ontology does not import. OWL 2 DL cannot state that string pattern." .
+
+uax29:Coverage-8-2-transforming-into-standard-korean-syllables a cov:ClauseCoverage ;
+    cov:clauseNumber "8-2-transforming-into-standard-korean-syllables" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "Turning a jamo sequence into standard Korean syllables inserts filler characters by a string rewrite. OWL 2 DL cannot state that insertion." .

@@ -1,0 +1,21 @@
+@prefix uax29: <https://hiltonroscoe.com/ns/gufo/uax29#> .
+@prefix cit: <https://hiltonroscoe.com/ns/gufo/citation#> .
+@prefix markup: <https://hiltonroscoe.com/ns/gufo/markup#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix dc: <http://purl.org/dc/elements/1.1/> .
+
+# T2. The spine does not import this module, and this module does not import
+# the normalization ontology. Bookkeeping stays out of the reasoner.
+<https://hiltonroscoe.com/ns/gufo/uax29#references> a owl:Ontology ;
+    owl:imports <https://hiltonroscoe.com/ns/gufo/uax29#> , <https://hiltonroscoe.com/ns/gufo/citation#> ;
+    dc:title "gUFO-Unicode Text Segmentation citation records"@en ;
+    rdfs:comment "UAX #15 is cited for NFD. The bibliographic entry and the modeled edition string are not the same document-edition-date triple. Not an import and not a subclass."@en .
+
+uax29:uax15 a markup:ReferencedPublication ;
+    rdfs:label "UAX #15 for Unicode 18.0"@en ;
+    rdfs:comment "Cited so that boundaries respect canonical equivalence under NFD. The annex does not define a normalization form. T2."@en ;
+    cit:citedEdition "Unicode Standard Annex #15: Unicode Normalization Forms, Version 18.0, https://www.unicode.org/reports/tr15/tr15-58.html" ;
+    cit:modeledBy <https://hiltonroscoe.com/ns/gufo/uax15#> .
+
+<https://hiltonroscoe.com/ns/gufo/uax15#> cit:modeledEdition "UAX #15 revision 58, 2026-08-12, Unicode 18.0.0" .

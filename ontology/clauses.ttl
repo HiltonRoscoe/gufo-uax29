@@ -1,0 +1,100 @@
+@prefix uax29: <https://hiltonroscoe.com/ns/gufo/uax29#> .
+@prefix cov: <https://hiltonroscoe.com/ns/gufo/coverage#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix dc: <http://purl.org/dc/elements/1.1/> .
+
+<https://hiltonroscoe.com/ns/gufo/uax29#clauses> a owl:Ontology ;
+    dc:title "gUFO-Unicode Text Segmentation clause manifest"@en ;
+    rdfs:comment "Leaf-clause enumeration for the pinned UAX #29 revision 49. Numbers and headings only. Terms are https://hiltonroscoe.com/ns/gufo/coverage#. Not part of the reasoned ontology."@en .
+
+uax29:Clause-1-1-notation a cov:Clause ;
+    cov:clauseNumber "1-1-notation" ;
+    cov:clauseTitle "1.1 Notation" ;
+    cov:isLeaf true ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" .
+
+uax29:Clause-1-2-rule-constraints a cov:Clause ;
+    cov:clauseNumber "1-2-rule-constraints" ;
+    cov:clauseTitle "1.2 Rule Constraints" ;
+    cov:isLeaf true ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" .
+
+uax29:Clause-2-conformance a cov:Clause ;
+    cov:clauseNumber "2-conformance" ;
+    cov:clauseTitle "2 Conformance" ;
+    cov:isLeaf true ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" .
+
+uax29:Clause-3-grapheme-cluster-boundaries a cov:Clause ;
+    cov:clauseNumber "3-grapheme-cluster-boundaries" ;
+    cov:clauseTitle "3 Grapheme Cluster Boundaries" ;
+    cov:isLeaf true ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" .
+
+uax29:Clause-3-1-default-grapheme-cluster-boundary-specification a cov:Clause ;
+    cov:clauseNumber "3-1-default-grapheme-cluster-boundary-specification" ;
+    cov:clauseTitle "3.1 Default Grapheme Cluster Boundary Specification" ;
+    cov:isLeaf true ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" .
+
+uax29:Clause-3-1-1-grapheme-cluster-boundary-rules a cov:Clause ;
+    cov:clauseNumber "3-1-1-grapheme-cluster-boundary-rules" ;
+    cov:clauseTitle "3.1.1 Grapheme Cluster Boundary Rules" ;
+    cov:isLeaf true ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" .
+
+uax29:Clause-4-1-default-word-boundary-specification a cov:Clause ;
+    cov:clauseNumber "4-1-default-word-boundary-specification" ;
+    cov:clauseTitle "4.1 Default Word Boundary Specification" ;
+    cov:isLeaf true ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" .
+
+uax29:Clause-4-1-1-default-word-boundary-rules a cov:Clause ;
+    cov:clauseNumber "4-1-1-default-word-boundary-rules" ;
+    cov:clauseTitle "4.1.1 Default Word Boundary Rules" ;
+    cov:isLeaf true ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" .
+
+uax29:Clause-5-1-default-sentence-boundary-specification a cov:Clause ;
+    cov:clauseNumber "5-1-default-sentence-boundary-specification" ;
+    cov:clauseTitle "5.1 Default Sentence Boundary Specification" ;
+    cov:isLeaf true ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" .
+
+uax29:Clause-5-1-1-sentence-boundary-rules a cov:Clause ;
+    cov:clauseNumber "5-1-1-sentence-boundary-rules" ;
+    cov:clauseTitle "5.1.1 Sentence Boundary Rules" ;
+    cov:isLeaf true ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" .
+
+uax29:Clause-8-hangul-syllable-boundary-determination a cov:Clause ;
+    cov:clauseNumber "8-hangul-syllable-boundary-determination" ;
+    cov:clauseTitle "8 Hangul Syllable Boundary Determination" ;
+    cov:isLeaf true ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" .
+
+uax29:Clause-8-1-standard-korean-syllables a cov:Clause ;
+    cov:clauseNumber "8-1-standard-korean-syllables" ;
+    cov:clauseTitle "8.1 Standard Korean Syllables" ;
+    cov:isLeaf true ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" .
+
+uax29:Clause-8-2-transforming-into-standard-korean-syllables a cov:Clause ;
+    cov:clauseNumber "8-2-transforming-into-standard-korean-syllables" ;
+    cov:clauseTitle "8.2 Transforming into Standard Korean Syllables" ;
+    cov:isLeaf true ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" .

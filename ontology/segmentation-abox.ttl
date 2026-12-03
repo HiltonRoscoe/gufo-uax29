@@ -1,0 +1,8 @@
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix dc: <http://purl.org/dc/elements/1.1/> .
+
+<https://hiltonroscoe.com/ns/gufo/uax29#segmentation-abox> a owl:Ontology ;
+    owl:imports <https://hiltonroscoe.com/ns/gufo/uax29#> , <https://hiltonroscoe.com/ns/gufo/uax29#segmentation> ;
+    dc:title "gUFO-Unicode Text Segmentation boundary examples"@en ;
+    rdfs:comment "The closed sets are definitional individuals in the T-box. This A-box adds no further individual. An extra member is an inconsistency probe in the competency catalog, not an asserted axiom."@en .

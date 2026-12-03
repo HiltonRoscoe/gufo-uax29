@@ -1,0 +1,55 @@
+@prefix uax29: <https://hiltonroscoe.com/ns/gufo/uax29#> .
+@prefix markup: <https://hiltonroscoe.com/ns/gufo/markup#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix dc: <http://purl.org/dc/elements/1.1/> .
+
+<https://hiltonroscoe.com/ns/gufo/uax29#foundational-abox> a owl:Ontology ;
+    owl:imports <https://hiltonroscoe.com/ns/gufo/uax29#> , <http://purl.org/nemo/gufo#> ;
+    dc:title "gUFO-Unicode Text Segmentation spine examples"@en ;
+    rdfs:comment "Citation individuals for the pinned edition and the documents the annex names. UAX #15 is the T2 record in ontology/references.ttl, not an individual here. This module declares no domain class."@en .
+
+# T4 citations. No owl:imports of an ontology for these works.
+uax29:annex a markup:NormativePublication , markup:HostSpecification ;
+    rdfs:label "UAX #29 revision 49"@en ;
+    rdfs:comment "Unicode Standard Annex #29, Unicode Text Segmentation, revision 49, dated 2026-09-01, the annex of Unicode 18.0.0. This is the pinned edition. The undated latest URL is not this edition."@en .
+
+uax29:unicodeStandard a markup:ReferencedPublication ;
+    rdfs:label "The Unicode Standard, Version 18.0"@en ;
+    rdfs:comment "Cited edition, Version 18.0, https://www.unicode.org/versions/Unicode18.0/. T4: no ontology of this standard is imported."@en .
+
+uax29:uax41 a markup:ReferencedPublication ;
+    rdfs:label "UAX #41 revision 38"@en ;
+    rdfs:comment "Unicode Standard Annex #41, revision 38, dated 2026-10-01, Unicode 18.0.0, https://www.unicode.org/reports/tr41/tr41-38.html. The annex resolves its other citations through this bibliography. T4: no ontology exists."@en .
+
+uax29:characterDatabase a markup:ReferencedPublication ;
+    rdfs:label "UAX #44 and the segmentation property files"@en ;
+    rdfs:comment "UAX #44, Unicode Character Database, Version 18.0, https://www.unicode.org/reports/tr44/tr44-38.html, and the Version 18.0 grapheme, word, and sentence break property files under https://www.unicode.org/Public/18.0.0/ucd/auxiliary/. T4: not imported. No character class is declared in this ontology."@en .
+
+uax29:uax14 a markup:ReferencedPublication ;
+    rdfs:label "UAX #14 for Unicode 18.0"@en ;
+    rdfs:comment "Unicode Standard Annex #14, Unicode Line Breaking Algorithm, Version 18.0, https://www.unicode.org/reports/tr14/tr14-57.html. Line breaking is defined there. It is not a segmentation kind of this annex. T4: not imported."@en .
+
+uax29:uts18 a markup:ReferencedPublication ;
+    rdfs:label "UTS #18"@en ;
+    rdfs:comment "Unicode Technical Standard #18, Unicode Regular Expressions. UAX #41 names only the undated latest version, https://www.unicode.org/reports/tr18/. The boundary rules use a simplified form of that syntax. T4: not imported."@en .
+
+uax29:uts51 a markup:ReferencedPublication ;
+    rdfs:label "UTS #51 for Unicode 18.0"@en ;
+    rdfs:comment "Unicode Technical Standard #51, Unicode Emoji, Version 18.0, https://www.unicode.org/reports/tr51/tr51-31.html. Emoji sequence identity stays with that standard. T4: not imported."@en .
+
+uax29:uts35 a markup:ReferencedPublication ;
+    rdfs:label "UTS #35"@en ;
+    rdfs:comment "Unicode Technical Standard #35, Unicode Locale Data Markup Language. UAX #41 names only the undated latest version, https://www.unicode.org/reports/tr35/. A profile may be written in that language. T4: not imported."@en .
+
+uax29:cldr a markup:ReferencedPublication ;
+    rdfs:label "CLDR"@en ;
+    rdfs:comment "Unicode Common Locale Data Repository, http://cldr.unicode.org/. Some profiles are published there. T4: not imported."@en .
+
+uax29:uax31 a markup:ReferencedPublication ;
+    rdfs:label "UAX #31 for Unicode 18.0"@en ;
+    rdfs:comment "Unicode Standard Annex #31, Unicode Identifiers and Syntax, Version 18.0, https://www.unicode.org/reports/tr31/tr31-45.html. Name validation is not a segmentation kind. T4: not imported."@en .
+
+uax29:ksX1026 a markup:ReferencedPublication ;
+    rdfs:label "KS X 1026-1"@en ;
+    rdfs:comment "Named as an optional Hangul tailoring. The annex does not date an edition. It is not a fourth segmentation kind. T4: not imported."@en .

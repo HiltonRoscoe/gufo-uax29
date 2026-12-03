@@ -1,0 +1,53 @@
+@prefix uax29: <https://hiltonroscoe.com/ns/gufo/uax29#> .
+@prefix cov: <https://hiltonroscoe.com/ns/gufo/coverage#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix dc: <http://purl.org/dc/elements/1.1/> .
+
+<https://hiltonroscoe.com/ns/gufo/uax29#> a owl:Ontology ;
+    owl:imports <http://purl.org/nemo/gufo#> , <https://hiltonroscoe.com/ns/gufo/markup#> ;
+    dc:title "gUFO-Unicode Text Segmentation spine"@en ;
+    rdfs:comment """
+        Phase 1 spine. gUFO and markup are imported. No other ontology is imported.
+        No domain class is declared in this module.
+
+        Reference rows, before any axiom of a construct:
+        markup is the queue edge. Import https://hiltonroscoe.com/ns/gufo/markup#.
+        Publication, formal language, constraint, violation, amends, and alignsWith
+        stay in that ontology.
+        The pinned edition is UAX #29 revision 49, 2026-09-01, Unicode 18.0.0,
+        https://www.unicode.org/reports/tr29/tr29-49.html.
+        The undated latest URL is not this pin. No corrigendum of this revision is pinned.
+        The Unicode Standard, Version 18.0, is T4: citation, not an import.
+        UAX #41 revision 38, 2026-10-01, Unicode 18.0.0, is T4: the bibliography
+        that dates the other citations. Not an import. No ontology exists.
+        UAX #44, Version 18.0, together with the Unicode 18.0.0 segmentation
+        property data files, is T4: citation, not an import. No character class
+        is declared here.
+        UAX #14, Version 18.0, is T4. Line breaking is not a segmentation kind.
+        UTS #18 is T4. UAX #41 gives only the undated latest regular-expression standard.
+        UTS #51, Version 18.0, is T4. Emoji sequence identity stays with that standard.
+        UTS #35, undated latest, and the CLDR are T4. A profile may be written there.
+        UAX #31, Version 18.0, is T4. Name validation is not a segmentation kind.
+        KS X 1026-1 is T4. The annex does not date it. It is a tailoring.
+        UAX #15 is T2. The citation-record module is ontology/references.ttl.
+        Cited edition: Unicode Standard Annex #15: Unicode Normalization Forms,
+        Version 18.0, https://www.unicode.org/reports/tr15/tr15-58.html.
+        Modeled edition: UAX #15 revision 58, 2026-08-12, Unicode 18.0.0,
+        ontology https://hiltonroscoe.com/ns/gufo/uax15#.
+        That module imports https://hiltonroscoe.com/ns/gufo/citation#. This spine does not.
+        UTS #10, UTS #58, and NamedSequences.txt are further reading, not incorporated.
+        T1 does not match. This annex is not a named shared model.
+        The closed sets are encoded in ontology/segmentation.ttl.
+        The ordered boundary rules and the Hangul syllable rewrite are recorded there.
+        uax29:specQuote is declared for local fidelity checks and must stay unused.
+        Clause numbers use https://hiltonroscoe.com/ns/gufo/coverage#clauseNumber, declared below.
+    """@en .
+
+uax29:specQuote a owl:AnnotationProperty ;
+    rdfs:label "specification quotation"@en ;
+    rdfs:comment "Local fidelity annotation. Committed files contain zero triples of this property."@en .
+
+# Shared coverage vocabulary. Declared here so this module is OWL 2 DL.
+# This module does not import https://hiltonroscoe.com/ns/gufo/coverage#.
+cov:clauseNumber a owl:AnnotationProperty .
