@@ -1,0 +1,236 @@
+@prefix uax29: <https://hiltonroscoe.com/ns/gufo/uax29#> .
+@prefix cq: <https://hiltonroscoe.com/ns/gufo/cq#> .
+@prefix gufo: <http://purl.org/nemo/gufo#> .
+@prefix markup: <https://hiltonroscoe.com/ns/gufo/markup#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix dc: <http://purl.org/dc/elements/1.1/> .
+
+<https://hiltonroscoe.com/ns/gufo/uax29#segmentation-cq> a owl:Ontology ;
+    dc:title "gUFO-Unicode Text Segmentation boundary questions"@en ;
+    rdfs:comment "Positive entailments for the closed sets. Negatives are inconsistency probes or asserted disjointness. A count of zero is not used."@en .
+
+<https://hiltonroscoe.com/ns/gufo/uax29#cq-three-boundaries> a cq:Question ;
+    cq:id "three-segmentation-boundaries" ;
+    cq:polarity "positive" ;
+    cq:form "entailment" ;
+    cq:expectedCount 3 ;
+    cq:sparql """
+        PREFIX uax29: <https://hiltonroscoe.com/ns/gufo/uax29#>
+        SELECT ?kind WHERE {
+            VALUES ?kind { uax29:graphemeCluster uax29:word uax29:sentence }
+            ?kind a uax29:SegmentationBoundary .
+        }
+        """ .
+
+<https://hiltonroscoe.com/ns/gufo/uax29#cq-boundaries-abstract> a cq:Question ;
+    cq:id "boundaries-are-abstract-individuals" ;
+    cq:polarity "positive" ;
+    cq:form "entailment" ;
+    cq:expectedCount 1 ;
+    cq:sparql """
+        PREFIX uax29: <https://hiltonroscoe.com/ns/gufo/uax29#>
+        PREFIX gufo: <http://purl.org/nemo/gufo#>
+        ASK {
+            uax29:graphemeCluster a gufo:AbstractIndividual .
+            uax29:word a gufo:AbstractIndividual .
+            uax29:sentence a gufo:AbstractIndividual .
+        }
+        """ .
+
+<https://hiltonroscoe.com/ns/gufo/uax29#cq-fourth-boundary> a cq:Question ;
+    cq:id "fourth-segmentation-boundary" ;
+    cq:polarity "negative" ;
+    cq:form "inconsistency" ;
+    cq:probe """@prefix uax29: <https://hiltonroscoe.com/ns/gufo/uax29#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+uax29:notASegmentationBoundary a uax29:SegmentationBoundary ;
+    owl:differentFrom uax29:graphemeCluster, uax29:word, uax29:sentence .""" .
+
+<https://hiltonroscoe.com/ns/gufo/uax29#cq-variant-disjoint> a cq:Question ;
+    cq:id "variant-is-not-a-segmentation-kind" ;
+    cq:polarity "negative" ;
+    cq:form "disjoint" ;
+    cq:left uax29:SegmentationBoundary ;
+    cq:right uax29:GraphemeClusterVariant .
+
+<https://hiltonroscoe.com/ns/gufo/uax29#cq-variants-specify> a cq:Question ;
+    cq:id "variants-specify-grapheme-cluster" ;
+    cq:polarity "positive" ;
+    cq:form "entailment" ;
+    cq:expectedCount 2 ;
+    cq:sparql """
+        PREFIX uax29: <https://hiltonroscoe.com/ns/gufo/uax29#>
+        SELECT ?variant WHERE {
+            VALUES ?variant { uax29:extendedGraphemeCluster uax29:legacyGraphemeCluster }
+            ?variant uax29:specifies uax29:graphemeCluster .
+        }
+        """ .
+
+<https://hiltonroscoe.com/ns/gufo/uax29#cq-variant-alternatives> a cq:Question ;
+    cq:id "extended-default-legacy-profile" ;
+    cq:polarity "positive" ;
+    cq:form "entailment" ;
+    cq:expectedCount 1 ;
+    cq:sparql """
+        PREFIX uax29: <https://hiltonroscoe.com/ns/gufo/uax29#>
+        ASK {
+            uax29:extendedGraphemeCluster uax29:usesAlternative uax29:defaultMechanism .
+            uax29:legacyGraphemeCluster uax29:usesAlternative uax29:declaredProfile .
+        }
+        """ .
+
+<https://hiltonroscoe.com/ns/gufo/uax29#cq-legacy-specifies-word> a cq:Question ;
+    cq:id "legacy-does-not-specify-word" ;
+    cq:polarity "negative" ;
+    cq:form "inconsistency" ;
+    cq:probe """@prefix uax29: <https://hiltonroscoe.com/ns/gufo/uax29#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+uax29:specifies a owl:ObjectProperty .
+uax29:legacyGraphemeCluster uax29:specifies uax29:word .""" .
+
+<https://hiltonroscoe.com/ns/gufo/uax29#cq-statuses> a cq:Question ;
+    cq:id "two-boundary-statuses" ;
+    cq:polarity "positive" ;
+    cq:form "entailment" ;
+    cq:expectedCount 2 ;
+    cq:sparql """
+        PREFIX uax29: <https://hiltonroscoe.com/ns/gufo/uax29#>
+        SELECT ?status WHERE {
+            VALUES ?status { uax29:break uax29:noBreak }
+            ?status a uax29:BoundaryStatus .
+        }
+        """ .
+
+<https://hiltonroscoe.com/ns/gufo/uax29#cq-treat-as> a cq:Question ;
+    cq:id "treat-as-is-not-a-status" ;
+    cq:polarity "negative" ;
+    cq:form "inconsistency" ;
+    cq:probe """@prefix uax29: <https://hiltonroscoe.com/ns/gufo/uax29#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+uax29:treatAs a uax29:BoundaryStatus ;
+    owl:differentFrom uax29:break, uax29:noBreak .""" .
+
+<https://hiltonroscoe.com/ns/gufo/uax29#cq-anchor-disjoint> a cq:Question ;
+    cq:id "anchor-is-not-a-boundary-symbol" ;
+    cq:polarity "negative" ;
+    cq:form "disjoint" ;
+    cq:left uax29:BoundarySymbol ;
+    cq:right uax29:BoundaryAnchor .
+
+<https://hiltonroscoe.com/ns/gufo/uax29#cq-rule-constraints> a cq:Question ;
+    cq:id "four-rule-constraints" ;
+    cq:polarity "positive" ;
+    cq:form "entailment" ;
+    cq:expectedCount 4 ;
+    cq:sparql """
+        PREFIX uax29: <https://hiltonroscoe.com/ns/gufo/uax29#>
+        SELECT ?constraint WHERE {
+            VALUES ?constraint { uax29:singleBoundary uax29:limitedNegation uax29:ignoreDegenerates uax29:scriptBoundaries }
+            ?constraint a uax29:RuleConstraint .
+        }
+        """ .
+
+<https://hiltonroscoe.com/ns/gufo/uax29#cq-fifth-constraint> a cq:Question ;
+    cq:id "fifth-rule-constraint" ;
+    cq:polarity "negative" ;
+    cq:form "inconsistency" ;
+    cq:probe """@prefix uax29: <https://hiltonroscoe.com/ns/gufo/uax29#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+uax29:notARuleConstraint a uax29:RuleConstraint ;
+    owl:differentFrom uax29:singleBoundary, uax29:limitedNegation, uax29:ignoreDegenerates, uax29:scriptBoundaries .""" .
+
+<https://hiltonroscoe.com/ns/gufo/uax29#cq-gcb-count> a cq:Question ;
+    cq:id "grapheme-cluster-break-values" ;
+    cq:polarity "positive" ;
+    cq:form "entailment" ;
+    cq:expectedCount 17 ;
+    cq:sparql """
+        PREFIX uax29: <https://hiltonroscoe.com/ns/gufo/uax29#>
+        SELECT ?value WHERE {
+            VALUES ?value { uax29:gcbCR uax29:gcbLF uax29:gcbControl uax29:gcbExtend uax29:gcbZWJ uax29:gcbRegionalIndicator uax29:gcbPrepend uax29:gcbSpacingMark uax29:gcbL uax29:gcbV uax29:gcbT uax29:gcbLV uax29:gcbLVT uax29:gcbEBase uax29:gcbEModifier uax29:gcbGlueAfterZwj uax29:gcbEBaseGaz }
+            ?value a uax29:GraphemeClusterBreakValue .
+        }
+        """ .
+
+<https://hiltonroscoe.com/ns/gufo/uax29#cq-gcb-extra> a cq:Question ;
+    cq:id "not-a-grapheme-cluster-break-value" ;
+    cq:polarity "negative" ;
+    cq:form "inconsistency" ;
+    cq:probe """@prefix uax29: <https://hiltonroscoe.com/ns/gufo/uax29#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+uax29:notAGraphemeClusterBreakValue a uax29:GraphemeClusterBreakValue ;
+    owl:differentFrom uax29:gcbCR, uax29:gcbLF, uax29:gcbControl, uax29:gcbExtend, uax29:gcbZWJ, uax29:gcbRegionalIndicator, uax29:gcbPrepend, uax29:gcbSpacingMark, uax29:gcbL, uax29:gcbV, uax29:gcbT, uax29:gcbLV, uax29:gcbLVT, uax29:gcbEBase, uax29:gcbEModifier, uax29:gcbGlueAfterZwj, uax29:gcbEBaseGaz .""" .
+
+<https://hiltonroscoe.com/ns/gufo/uax29#cq-wb-count> a cq:Question ;
+    cq:id "word-break-values" ;
+    cq:polarity "positive" ;
+    cq:form "entailment" ;
+    cq:expectedCount 22 ;
+    cq:sparql """
+        PREFIX uax29: <https://hiltonroscoe.com/ns/gufo/uax29#>
+        SELECT ?value WHERE {
+            VALUES ?value { uax29:wbCR uax29:wbLF uax29:wbNewline uax29:wbExtend uax29:wbZWJ uax29:wbRegionalIndicator uax29:wbFormat uax29:wbKatakana uax29:wbHebrewLetter uax29:wbALetter uax29:wbSingleQuote uax29:wbDoubleQuote uax29:wbMidNumLet uax29:wbMidLetter uax29:wbMidNum uax29:wbNumeric uax29:wbExtendNumLet uax29:wbEBase uax29:wbEModifier uax29:wbGlueAfterZwj uax29:wbEBaseGaz uax29:wbWSegSpace }
+            ?value a uax29:WordBreakValue .
+        }
+        """ .
+
+<https://hiltonroscoe.com/ns/gufo/uax29#cq-wb-extra> a cq:Question ;
+    cq:id "not-a-word-break-value" ;
+    cq:polarity "negative" ;
+    cq:form "inconsistency" ;
+    cq:probe """@prefix uax29: <https://hiltonroscoe.com/ns/gufo/uax29#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+uax29:notAWordBreakValue a uax29:WordBreakValue ;
+    owl:differentFrom uax29:wbCR, uax29:wbLF, uax29:wbNewline, uax29:wbExtend, uax29:wbZWJ, uax29:wbRegionalIndicator, uax29:wbFormat, uax29:wbKatakana, uax29:wbHebrewLetter, uax29:wbALetter, uax29:wbSingleQuote, uax29:wbDoubleQuote, uax29:wbMidNumLet, uax29:wbMidLetter, uax29:wbMidNum, uax29:wbNumeric, uax29:wbExtendNumLet, uax29:wbEBase, uax29:wbEModifier, uax29:wbGlueAfterZwj, uax29:wbEBaseGaz, uax29:wbWSegSpace .""" .
+
+<https://hiltonroscoe.com/ns/gufo/uax29#cq-value-disjoint> a cq:Question ;
+    cq:id "grapheme-value-is-not-a-word-value" ;
+    cq:polarity "negative" ;
+    cq:form "disjoint" ;
+    cq:left uax29:GraphemeClusterBreakValue ;
+    cq:right uax29:WordBreakValue .
+
+<https://hiltonroscoe.com/ns/gufo/uax29#cq-sb-count> a cq:Question ;
+    cq:id "sentence-break-values" ;
+    cq:polarity "positive" ;
+    cq:form "entailment" ;
+    cq:expectedCount 14 ;
+    cq:sparql """
+        PREFIX uax29: <https://hiltonroscoe.com/ns/gufo/uax29#>
+        SELECT ?value WHERE {
+            VALUES ?value { uax29:sbCR uax29:sbLF uax29:sbExtend uax29:sbSep uax29:sbFormat uax29:sbSp uax29:sbLower uax29:sbUpper uax29:sbOLetter uax29:sbNumeric uax29:sbATerm uax29:sbSContinue uax29:sbSTerm uax29:sbClose }
+            ?value a uax29:SentenceBreakValue .
+        }
+        """ .
+
+<https://hiltonroscoe.com/ns/gufo/uax29#cq-sb-extra> a cq:Question ;
+    cq:id "not-a-sentence-break-value" ;
+    cq:polarity "negative" ;
+    cq:form "inconsistency" ;
+    cq:probe """@prefix uax29: <https://hiltonroscoe.com/ns/gufo/uax29#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+uax29:notASentenceBreakValue a uax29:SentenceBreakValue ;
+    owl:differentFrom uax29:sbCR, uax29:sbLF, uax29:sbExtend, uax29:sbSep, uax29:sbFormat, uax29:sbSp, uax29:sbLower, uax29:sbUpper, uax29:sbOLetter, uax29:sbNumeric, uax29:sbATerm, uax29:sbSContinue, uax29:sbSTerm, uax29:sbClose .""" .
+
+<https://hiltonroscoe.com/ns/gufo/uax29#cq-alternatives> a cq:Question ;
+    cq:id "two-conformance-alternatives" ;
+    cq:polarity "positive" ;
+    cq:form "entailment" ;
+    cq:expectedCount 2 ;
+    cq:sparql """
+        PREFIX uax29: <https://hiltonroscoe.com/ns/gufo/uax29#>
+        SELECT ?alternative WHERE {
+            VALUES ?alternative { uax29:defaultMechanism uax29:declaredProfile }
+            ?alternative a uax29:ConformanceAlternative .
+        }
+        """ .
+
+<https://hiltonroscoe.com/ns/gufo/uax29#cq-third-alternative> a cq:Question ;
+    cq:id "third-conformance-alternative" ;
+    cq:polarity "negative" ;
+    cq:form "inconsistency" ;
+    cq:probe """@prefix uax29: <https://hiltonroscoe.com/ns/gufo/uax29#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+uax29:undeclaredDeparture a uax29:ConformanceAlternative ;
+    owl:differentFrom uax29:defaultMechanism, uax29:declaredProfile .""" .

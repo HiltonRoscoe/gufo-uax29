@@ -1,0 +1,491 @@
+@prefix uax29: <https://hiltonroscoe.com/ns/gufo/uax29#> .
+@prefix cov: <https://hiltonroscoe.com/ns/gufo/coverage#> .
+@prefix gufo: <http://purl.org/nemo/gufo#> .
+@prefix markup: <https://hiltonroscoe.com/ns/gufo/markup#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix skos: <http://www.w3.org/2004/02/skos/core#> .
+@prefix dc: <http://purl.org/dc/elements/1.1/> .
+
+# Reference rows, before any axiom.
+# gUFO and markup are imported through the spine. No other ontology is imported.
+# UAX #15 is T2. Citation only, in ontology/references.ttl. Not an import.
+#   Cited edition: Unicode Standard Annex #15, Unicode Normalization Forms,
+#   Version 18.0, https://www.unicode.org/reports/tr15/tr15-58.html.
+#   Modeled edition: UAX #15 revision 58, 2026-08-12, Unicode 18.0.0,
+#   ontology https://hiltonroscoe.com/ns/gufo/uax15#.
+# The Unicode Standard, Version 18.0.0, is T4. Not an import.
+# UAX #41 revision 38, 2026-10-01, is T4. Not an import. No ontology exists.
+# UAX #44 for Unicode 18.0, with the 18.0.0 segmentation property data files, is T4.
+#   Not an import. No character class is declared here.
+# UAX #14 for Unicode 18.0 is T4. Line breaking is not a segmentation kind of this annex.
+# UTS #18, the undated latest regular-expression standard named by UAX #41, is T4.
+# UTS #51 for Unicode 18.0 is T4. Emoji sequence identity stays with that standard.
+# UTS #35 and the CLDR are T4. They are where a profile may be written, not the default.
+# UAX #31 for Unicode 18.0 is T4. Name validation is not a segmentation kind.
+# KS X 1026-1 is T4. The annex does not date it. A tailoring, not a segmentation kind.
+# UTS #10, UTS #58, and NamedSequences.txt are named only as further reading.
+#   Not incorporated. Not an import. No individual.
+# T1 does not match. This annex is not a named shared model.
+<https://hiltonroscoe.com/ns/gufo/uax29#segmentation> a owl:Ontology ;
+    owl:imports <https://hiltonroscoe.com/ns/gufo/uax29#> ;
+    dc:title "gUFO-Unicode Text Segmentation boundaries"@en ;
+    rdfs:comment """
+        Phase 2. Closed sets of the pinned annex: three segmentation kinds,
+        two conformance alternatives, two grapheme-cluster variants, three
+        boundary symbols of which two are statuses, two text edges, four
+        rule-formalism constraints, and the named break-property values.
+        The ordered boundary rules and the Hangul syllable rewrite are not
+        axioms. Their coverage entries name the expressivity limit.
+        No owner axiom of markup:Constraint is false of the rule-formalism
+        constraints: each is one rule, the same rule for every subject, and
+        the rule does not itself obtain or fail.
+        A grapheme-cluster variant specifies the grapheme-cluster kind.
+        It is not a subclass of that kind: the kind is one of three
+        individuals, and a variant is not one of those three.
+        NFD is not redeclared. UAX #15 is not imported.
+    """@en .
+
+cov:clauseNumber a owl:AnnotationProperty .
+skos:definition a owl:AnnotationProperty .
+
+# ---------------------------------------------------------------------------
+# Segmentation kinds and the two ways to conform
+# ---------------------------------------------------------------------------
+
+uax29:SegmentationBoundary a owl:Class , gufo:AbstractIndividualType ;
+    rdfs:subClassOf gufo:AbstractIndividual ,
+        [ a owl:Restriction ; owl:onProperty uax29:permits ; owl:hasValue uax29:defaultMechanism ] ,
+        [ a owl:Restriction ; owl:onProperty uax29:permits ; owl:hasValue uax29:declaredProfile ] ;
+    rdfs:label "segmentation boundary"@en ;
+    skos:definition "An abstract individual that names one default segmentation kind of this annex."@en ;
+    rdfs:comment "Particular: abstract individual. Stereotype: gufo:AbstractIndividualType. The annex states three kinds and no fourth. Line breaking is a different annex. The set is closed."@en ;
+    cov:clauseNumber "2-conformance" ;
+    owl:equivalentClass [ a owl:Class ; owl:oneOf ( uax29:graphemeCluster uax29:word uax29:sentence ) ] ;
+    owl:disjointWith uax29:GraphemeClusterVariant , uax29:GraphemeClusterBreakValue .
+
+uax29:permits a owl:ObjectProperty ;
+    rdfs:label "permits"@en ;
+    skos:definition "Relates a segmentation kind to a conformance alternative the annex allows for that kind."@en ;
+    rdfs:domain uax29:SegmentationBoundary ;
+    rdfs:range uax29:ConformanceAlternative .
+
+[] a owl:AllDifferent ;
+    owl:members ( uax29:graphemeCluster uax29:word uax29:sentence ) .
+
+uax29:graphemeCluster a uax29:SegmentationBoundary , gufo:AbstractIndividual ;
+    rdfs:label "grapheme cluster boundary"@en ;
+    rdfs:comment "The default user-perceived character boundary. Extended grapheme clusters are its default specification. Legacy grapheme clusters are a profile of this kind, not a second kind."@en ;
+    uax29:permits uax29:defaultMechanism , uax29:declaredProfile .
+
+uax29:word a uax29:SegmentationBoundary , gufo:AbstractIndividual ;
+    rdfs:label "word boundary"@en ;
+    rdfs:comment "The default word boundary. A profile may tailor it. The kind is not a line break."@en ;
+    uax29:permits uax29:defaultMechanism , uax29:declaredProfile .
+
+uax29:sentence a uax29:SegmentationBoundary , gufo:AbstractIndividual ;
+    rdfs:label "sentence boundary"@en ;
+    rdfs:comment "The default sentence boundary. A profile may tailor it."@en ;
+    uax29:permits uax29:defaultMechanism , uax29:declaredProfile .
+
+uax29:ConformanceAlternative a owl:Class , gufo:AbstractIndividualType ;
+    rdfs:subClassOf gufo:AbstractIndividual ;
+    rdfs:label "conformance alternative"@en ;
+    skos:definition "An abstract individual that names one of the two ways an implementation may determine a segmentation kind."@en ;
+    rdfs:comment "Particular: abstract individual. Stereotype: gufo:AbstractIndividualType. For each kind the annex allows the default mechanism or a declared profile, and no third alternative."@en ;
+    cov:clauseNumber "2-conformance" ;
+    owl:equivalentClass [ a owl:Class ; owl:oneOf ( uax29:defaultMechanism uax29:declaredProfile ) ] .
+
+[] a owl:AllDifferent ;
+    owl:members ( uax29:defaultMechanism uax29:declaredProfile ) .
+
+uax29:defaultMechanism a uax29:ConformanceAlternative , gufo:AbstractIndividual ;
+    rdfs:label "default mechanism"@en ;
+    rdfs:comment "Use the property values and rules of the default specification for that kind."@en .
+
+uax29:declaredProfile a uax29:ConformanceAlternative , gufo:AbstractIndividual ;
+    rdfs:label "declared profile"@en ;
+    rdfs:comment "A profile that states its changes to those property values or rules, or describes a programmatic override."@en .
+
+# ---------------------------------------------------------------------------
+# Grapheme-cluster variants. Not segmentation kinds.
+# ---------------------------------------------------------------------------
+
+uax29:GraphemeClusterVariant a owl:Class , gufo:AbstractIndividualType ;
+    rdfs:subClassOf gufo:AbstractIndividual ,
+        [ a owl:Restriction ; owl:onProperty uax29:specifies ; owl:hasValue uax29:graphemeCluster ] ;
+    rdfs:label "grapheme cluster variant"@en ;
+    skos:definition "An abstract individual that names extended or legacy grapheme clusters."@en ;
+    rdfs:comment "Particular: abstract individual. Stereotype: gufo:AbstractIndividualType. Both variants specify the grapheme-cluster segmentation kind. Neither variant is that kind, and neither is a word or sentence boundary. The set is closed."@en ;
+    cov:clauseNumber "3-grapheme-cluster-boundaries" ;
+    owl:equivalentClass [ a owl:Class ; owl:oneOf ( uax29:extendedGraphemeCluster uax29:legacyGraphemeCluster ) ] .
+
+uax29:specifies a owl:ObjectProperty , owl:FunctionalProperty ;
+    rdfs:label "specifies"@en ;
+    skos:definition "Relates a grapheme-cluster variant to the segmentation kind whose boundaries that variant specifies."@en ;
+    rdfs:domain uax29:GraphemeClusterVariant ;
+    rdfs:range uax29:SegmentationBoundary .
+
+uax29:usesAlternative a owl:ObjectProperty , owl:FunctionalProperty ;
+    rdfs:label "uses alternative"@en ;
+    skos:definition "Relates a grapheme-cluster variant to the conformance alternative it is."@en ;
+    rdfs:domain uax29:GraphemeClusterVariant ;
+    rdfs:range uax29:ConformanceAlternative .
+
+[] a owl:AllDifferent ;
+    owl:members ( uax29:extendedGraphemeCluster uax29:legacyGraphemeCluster ) .
+
+uax29:extendedGraphemeCluster a uax29:GraphemeClusterVariant , gufo:AbstractIndividual ;
+    rdfs:label "extended grapheme cluster"@en ;
+    rdfs:comment "The default grapheme-cluster specification. It includes the three rules the legacy variant excludes. It is the default mechanism for the grapheme-cluster kind."@en ;
+    uax29:specifies uax29:graphemeCluster ;
+    uax29:usesAlternative uax29:defaultMechanism .
+
+uax29:legacyGraphemeCluster a uax29:GraphemeClusterVariant , gufo:AbstractIndividual ;
+    rdfs:label "legacy grapheme cluster"@en ;
+    rdfs:comment "The compatibility profile of extended grapheme clusters. It excludes the three rules that only the extended variant includes. It is a declared profile, not a fourth segmentation kind."@en ;
+    uax29:specifies uax29:graphemeCluster ;
+    uax29:usesAlternative uax29:declaredProfile .
+
+# ---------------------------------------------------------------------------
+# Notation: symbols, statuses, and the two text edges
+# ---------------------------------------------------------------------------
+
+uax29:BoundarySymbol a owl:Class , gufo:AbstractIndividualType ;
+    rdfs:subClassOf gufo:AbstractIndividual ;
+    rdfs:label "boundary symbol"@en ;
+    skos:definition "An abstract individual that names one symbol a boundary rule places between its sides."@en ;
+    rdfs:comment "Particular: abstract individual. Stereotype: gufo:AbstractIndividualType. The notation has three symbols. The set is closed."@en ;
+    cov:clauseNumber "1-1-notation" ;
+    owl:equivalentClass [ a owl:Class ; owl:oneOf ( uax29:break uax29:noBreak uax29:treatAs ) ] ;
+    owl:disjointWith uax29:BoundaryAnchor .
+
+uax29:BoundaryStatus a owl:Class , gufo:AbstractIndividualType ;
+    rdfs:subClassOf uax29:BoundarySymbol , gufo:AbstractIndividual ;
+    rdfs:label "boundary status"@en ;
+    skos:definition "An abstract individual that names whether a rule allows a break."@en ;
+    rdfs:comment "Particular: abstract individual. Stereotype: gufo:AbstractIndividualType. No owner axiom of boundary symbol is false of a status: every status is one of the three symbols. A status is break or no break. Treat-as is a symbol and not a status."@en ;
+    cov:clauseNumber "1-1-notation" ;
+    owl:equivalentClass [ a owl:Class ; owl:oneOf ( uax29:break uax29:noBreak ) ] .
+
+[] a owl:AllDifferent ;
+    owl:members ( uax29:break uax29:noBreak uax29:treatAs ) .
+
+uax29:break a uax29:BoundaryStatus , uax29:BoundarySymbol , gufo:AbstractIndividual ;
+    rdfs:label "break"@en ;
+    rdfs:comment "A boundary position where a break is allowed."@en .
+
+uax29:noBreak a uax29:BoundaryStatus , uax29:BoundarySymbol , gufo:AbstractIndividual ;
+    rdfs:label "no break"@en ;
+    rdfs:comment "A boundary position where a break is not allowed."@en .
+
+uax29:treatAs a uax29:BoundarySymbol , gufo:AbstractIndividual ;
+    rdfs:label "treat as"@en ;
+    rdfs:comment "A rewrite that treats the left side as the right side. It is a boundary symbol and not a boundary status."@en .
+
+uax29:BoundaryAnchor a owl:Class , gufo:AbstractIndividualType ;
+    rdfs:subClassOf gufo:AbstractIndividual ;
+    rdfs:label "boundary anchor"@en ;
+    skos:definition "An abstract individual that names the start or the end of the text in a boundary rule."@en ;
+    rdfs:comment "Particular: abstract individual. Stereotype: gufo:AbstractIndividualType. The notation has two anchors. They are not boundary symbols and not break-property values. The set is closed."@en ;
+    cov:clauseNumber "1-1-notation" ;
+    owl:equivalentClass [ a owl:Class ; owl:oneOf ( uax29:startOfText uax29:endOfText ) ] .
+
+[] a owl:AllDifferent ;
+    owl:members ( uax29:startOfText uax29:endOfText ) .
+
+uax29:startOfText a uax29:BoundaryAnchor , gufo:AbstractIndividual ;
+    rdfs:label "start of text"@en ;
+    rdfs:comment "The position before the first code point."@en .
+
+uax29:endOfText a uax29:BoundaryAnchor , gufo:AbstractIndividual ;
+    rdfs:label "end of text"@en ;
+    rdfs:comment "The position after the last code point."@en .
+
+# ---------------------------------------------------------------------------
+# Constraints on the shape of a rule. Not the rule table.
+# ---------------------------------------------------------------------------
+
+uax29:RuleConstraint a owl:Class , gufo:AbstractIndividualType ;
+    rdfs:subClassOf gufo:AbstractIndividual , markup:Constraint ;
+    rdfs:label "rule constraint"@en ;
+    skos:definition "A constraint on the shape of a boundary rule in this annex."@en ;
+    rdfs:comment "Particular: abstract individual. Stereotype: gufo:AbstractIndividualType. No owner axiom is false of this class. markup:Constraint is one rule for every subject, and the rule does not itself obtain or fail. The section list has four items. The set is those four items."@en ;
+    cov:clauseNumber "1-2-rule-constraints" ;
+    owl:equivalentClass [ a owl:Class ; owl:oneOf ( uax29:singleBoundary uax29:limitedNegation uax29:ignoreDegenerates uax29:scriptBoundaries ) ] .
+
+[] a owl:AllDifferent ;
+    owl:members ( uax29:singleBoundary uax29:limitedNegation uax29:ignoreDegenerates uax29:scriptBoundaries ) .
+
+uax29:singleBoundary a uax29:RuleConstraint , gufo:AbstractIndividual ;
+    rdfs:label "single boundary"@en ;
+    rdfs:comment "Each boundary rule has one boundary position."@en .
+
+uax29:limitedNegation a uax29:RuleConstraint , gufo:AbstractIndividual ;
+    rdfs:label "limited negation"@en ;
+    rdfs:comment "Negation in a boundary rule resolves to a match against single characters."@en .
+
+uax29:ignoreDegenerates a uax29:RuleConstraint , gufo:AbstractIndividual ;
+    rdfs:label "ignore degenerates"@en ;
+    rdfs:comment "Degenerate cases that do not occur in practice get no special rule."@en .
+
+uax29:scriptBoundaries a uax29:RuleConstraint , gufo:AbstractIndividual ;
+    rdfs:label "script boundaries"@en ;
+    rdfs:comment "A script change is treated as a degenerate case unless an implementation customizes the test."@en .
+
+# ---------------------------------------------------------------------------
+# Break-property value names. Assignments to code points are not restated.
+# ---------------------------------------------------------------------------
+
+uax29:GraphemeClusterBreakValue a owl:Class , gufo:AbstractIndividualType ;
+    rdfs:subClassOf gufo:AbstractIndividual ;
+    rdfs:label "grapheme cluster break value"@en ;
+    skos:definition "A value name of the grapheme-cluster break property in this annex."@en ;
+    rdfs:comment "Particular: abstract individual. Stereotype: gufo:AbstractIndividualType. The table names these values. Any is a rule-side wildcard and is not one of them. A value of this property is not a word-break value and not a segmentation kind. The code-point assignment is the cited character database."@en ;
+    cov:clauseNumber "3-1-default-grapheme-cluster-boundary-specification" ;
+    owl:equivalentClass [ a owl:Class ; owl:oneOf ( uax29:gcbCR uax29:gcbLF uax29:gcbControl uax29:gcbExtend uax29:gcbZWJ uax29:gcbRegionalIndicator uax29:gcbPrepend uax29:gcbSpacingMark uax29:gcbL uax29:gcbV uax29:gcbT uax29:gcbLV uax29:gcbLVT uax29:gcbEBase uax29:gcbEModifier uax29:gcbGlueAfterZwj uax29:gcbEBaseGaz ) ] ;
+    owl:disjointWith uax29:WordBreakValue , uax29:SentenceBreakValue .
+
+[] a owl:AllDifferent ;
+    owl:members ( uax29:gcbCR uax29:gcbLF uax29:gcbControl uax29:gcbExtend uax29:gcbZWJ uax29:gcbRegionalIndicator uax29:gcbPrepend uax29:gcbSpacingMark uax29:gcbL uax29:gcbV uax29:gcbT uax29:gcbLV uax29:gcbLVT uax29:gcbEBase uax29:gcbEModifier uax29:gcbGlueAfterZwj uax29:gcbEBaseGaz ) .
+
+
+uax29:gcbCR a uax29:GraphemeClusterBreakValue , gufo:AbstractIndividual ;
+    rdfs:label "CR"@en ;
+    rdfs:comment "Grapheme-cluster break value for carriage return."@en .
+
+uax29:gcbLF a uax29:GraphemeClusterBreakValue , gufo:AbstractIndividual ;
+    rdfs:label "LF"@en ;
+    rdfs:comment "Grapheme-cluster break value for line feed."@en .
+
+uax29:gcbControl a uax29:GraphemeClusterBreakValue , gufo:AbstractIndividual ;
+    rdfs:label "Control"@en ;
+    rdfs:comment "Grapheme-cluster break value for a control, line or paragraph separator, or the listed format exceptions."@en .
+
+uax29:gcbExtend a uax29:GraphemeClusterBreakValue , gufo:AbstractIndividual ;
+    rdfs:label "Extend"@en ;
+    rdfs:comment "Grapheme-cluster break value for an extender, including an emoji modifier that the table places here."@en .
+
+uax29:gcbZWJ a uax29:GraphemeClusterBreakValue , gufo:AbstractIndividual ;
+    rdfs:label "ZWJ"@en ;
+    rdfs:comment "Grapheme-cluster break value for zero width joiner."@en .
+
+uax29:gcbRegionalIndicator a uax29:GraphemeClusterBreakValue , gufo:AbstractIndividual ;
+    rdfs:label "Regional_Indicator"@en ;
+    rdfs:comment "Grapheme-cluster break value for a regional indicator."@en .
+
+uax29:gcbPrepend a uax29:GraphemeClusterBreakValue , gufo:AbstractIndividual ;
+    rdfs:label "Prepend"@en ;
+    rdfs:comment "Grapheme-cluster break value for a prepended mark."@en .
+
+uax29:gcbSpacingMark a uax29:GraphemeClusterBreakValue , gufo:AbstractIndividual ;
+    rdfs:label "SpacingMark"@en ;
+    rdfs:comment "Grapheme-cluster break value for a spacing mark that is not an extender."@en .
+
+uax29:gcbL a uax29:GraphemeClusterBreakValue , gufo:AbstractIndividual ;
+    rdfs:label "L"@en ;
+    rdfs:comment "Grapheme-cluster break value for a leading Hangul jamo or other conjoining letter the table places with L."@en .
+
+uax29:gcbV a uax29:GraphemeClusterBreakValue , gufo:AbstractIndividual ;
+    rdfs:label "V"@en ;
+    rdfs:comment "Grapheme-cluster break value for a vowel jamo or other conjoining vowel the table places with V."@en .
+
+uax29:gcbT a uax29:GraphemeClusterBreakValue , gufo:AbstractIndividual ;
+    rdfs:label "T"@en ;
+    rdfs:comment "Grapheme-cluster break value for a trailing Hangul jamo."@en .
+
+uax29:gcbLV a uax29:GraphemeClusterBreakValue , gufo:AbstractIndividual ;
+    rdfs:label "LV"@en ;
+    rdfs:comment "Grapheme-cluster break value for a precomposed Hangul syllable of type LV."@en .
+
+uax29:gcbLVT a uax29:GraphemeClusterBreakValue , gufo:AbstractIndividual ;
+    rdfs:label "LVT"@en ;
+    rdfs:comment "Grapheme-cluster break value for a precomposed Hangul syllable of type LVT."@en .
+
+uax29:gcbEBase a uax29:GraphemeClusterBreakValue , gufo:AbstractIndividual ;
+    rdfs:label "E_Base"@en ;
+    rdfs:comment "Grapheme-cluster break value still named by the table. The property-value table marks this value obsolete and unused."@en .
+
+uax29:gcbEModifier a uax29:GraphemeClusterBreakValue , gufo:AbstractIndividual ;
+    rdfs:label "E_Modifier"@en ;
+    rdfs:comment "Grapheme-cluster break value still named by the table. The property-value table marks this value obsolete and unused."@en .
+
+uax29:gcbGlueAfterZwj a uax29:GraphemeClusterBreakValue , gufo:AbstractIndividual ;
+    rdfs:label "Glue_After_Zwj"@en ;
+    rdfs:comment "Grapheme-cluster break value still named by the table. The property-value table marks this value obsolete and unused."@en .
+
+uax29:gcbEBaseGaz a uax29:GraphemeClusterBreakValue , gufo:AbstractIndividual ;
+    rdfs:label "E_Base_GAZ"@en ;
+    rdfs:comment "Grapheme-cluster break value still named by the table. The property-value table marks this value obsolete and unused."@en .
+
+
+uax29:WordBreakValue a owl:Class , gufo:AbstractIndividualType ;
+    rdfs:subClassOf gufo:AbstractIndividual ;
+    rdfs:label "word break value"@en ;
+    skos:definition "A value name of the word-break property in this annex."@en ;
+    rdfs:comment "Particular: abstract individual. Stereotype: gufo:AbstractIndividualType. The table names these values. Any is a rule-side wildcard and is not one of them. A value of this property is not a sentence-break value. The code-point assignment is the cited character database."@en ;
+    cov:clauseNumber "4-1-default-word-boundary-specification" ;
+    owl:equivalentClass [ a owl:Class ; owl:oneOf ( uax29:wbCR uax29:wbLF uax29:wbNewline uax29:wbExtend uax29:wbZWJ uax29:wbRegionalIndicator uax29:wbFormat uax29:wbKatakana uax29:wbHebrewLetter uax29:wbALetter uax29:wbSingleQuote uax29:wbDoubleQuote uax29:wbMidNumLet uax29:wbMidLetter uax29:wbMidNum uax29:wbNumeric uax29:wbExtendNumLet uax29:wbEBase uax29:wbEModifier uax29:wbGlueAfterZwj uax29:wbEBaseGaz uax29:wbWSegSpace ) ] ;
+    owl:disjointWith uax29:SentenceBreakValue .
+
+[] a owl:AllDifferent ;
+    owl:members ( uax29:wbCR uax29:wbLF uax29:wbNewline uax29:wbExtend uax29:wbZWJ uax29:wbRegionalIndicator uax29:wbFormat uax29:wbKatakana uax29:wbHebrewLetter uax29:wbALetter uax29:wbSingleQuote uax29:wbDoubleQuote uax29:wbMidNumLet uax29:wbMidLetter uax29:wbMidNum uax29:wbNumeric uax29:wbExtendNumLet uax29:wbEBase uax29:wbEModifier uax29:wbGlueAfterZwj uax29:wbEBaseGaz uax29:wbWSegSpace ) .
+
+
+uax29:wbCR a uax29:WordBreakValue , gufo:AbstractIndividual ;
+    rdfs:label "CR"@en ;
+    rdfs:comment "Word-break value for carriage return."@en .
+
+uax29:wbLF a uax29:WordBreakValue , gufo:AbstractIndividual ;
+    rdfs:label "LF"@en ;
+    rdfs:comment "Word-break value for line feed."@en .
+
+uax29:wbNewline a uax29:WordBreakValue , gufo:AbstractIndividual ;
+    rdfs:label "Newline"@en ;
+    rdfs:comment "Word-break value for the newline characters the table groups apart from CR and LF."@en .
+
+uax29:wbExtend a uax29:WordBreakValue , gufo:AbstractIndividual ;
+    rdfs:label "Extend"@en ;
+    rdfs:comment "Word-break value for an extender that is not zero width joiner."@en .
+
+uax29:wbZWJ a uax29:WordBreakValue , gufo:AbstractIndividual ;
+    rdfs:label "ZWJ"@en ;
+    rdfs:comment "Word-break value for zero width joiner."@en .
+
+uax29:wbRegionalIndicator a uax29:WordBreakValue , gufo:AbstractIndividual ;
+    rdfs:label "Regional_Indicator"@en ;
+    rdfs:comment "Word-break value for a regional indicator."@en .
+
+uax29:wbFormat a uax29:WordBreakValue , gufo:AbstractIndividual ;
+    rdfs:label "Format"@en ;
+    rdfs:comment "Word-break value for a format character the table does not list separately."@en .
+
+uax29:wbKatakana a uax29:WordBreakValue , gufo:AbstractIndividual ;
+    rdfs:label "Katakana"@en ;
+    rdfs:comment "Word-break value for Katakana and the letters the table groups with it."@en .
+
+uax29:wbHebrewLetter a uax29:WordBreakValue , gufo:AbstractIndividual ;
+    rdfs:label "Hebrew_Letter"@en ;
+    rdfs:comment "Word-break value for a Hebrew letter."@en .
+
+uax29:wbALetter a uax29:WordBreakValue , gufo:AbstractIndividual ;
+    rdfs:label "ALetter"@en ;
+    rdfs:comment "Word-break value for an alphabetic character that is not Katakana, Hebrew, or an extender."@en .
+
+uax29:wbSingleQuote a uax29:WordBreakValue , gufo:AbstractIndividual ;
+    rdfs:label "Single_Quote"@en ;
+    rdfs:comment "Word-break value for apostrophe."@en .
+
+uax29:wbDoubleQuote a uax29:WordBreakValue , gufo:AbstractIndividual ;
+    rdfs:label "Double_Quote"@en ;
+    rdfs:comment "Word-break value for quotation mark."@en .
+
+uax29:wbMidNumLet a uax29:WordBreakValue , gufo:AbstractIndividual ;
+    rdfs:label "MidNumLet"@en ;
+    rdfs:comment "Word-break value for a character that can occur inside both letters and numbers."@en .
+
+uax29:wbMidLetter a uax29:WordBreakValue , gufo:AbstractIndividual ;
+    rdfs:label "MidLetter"@en ;
+    rdfs:comment "Word-break value for a character that can occur inside letters."@en .
+
+uax29:wbMidNum a uax29:WordBreakValue , gufo:AbstractIndividual ;
+    rdfs:label "MidNum"@en ;
+    rdfs:comment "Word-break value for a character that can occur inside numbers."@en .
+
+uax29:wbNumeric a uax29:WordBreakValue , gufo:AbstractIndividual ;
+    rdfs:label "Numeric"@en ;
+    rdfs:comment "Word-break value for a numeric character."@en .
+
+uax29:wbExtendNumLet a uax29:WordBreakValue , gufo:AbstractIndividual ;
+    rdfs:label "ExtendNumLet"@en ;
+    rdfs:comment "Word-break value for a connector that can continue a letter or number."@en .
+
+uax29:wbEBase a uax29:WordBreakValue , gufo:AbstractIndividual ;
+    rdfs:label "E_Base"@en ;
+    rdfs:comment "Word-break value still named by the table. The property-value table marks this value obsolete and unused."@en .
+
+uax29:wbEModifier a uax29:WordBreakValue , gufo:AbstractIndividual ;
+    rdfs:label "E_Modifier"@en ;
+    rdfs:comment "Word-break value still named by the table. The property-value table marks this value obsolete and unused."@en .
+
+uax29:wbGlueAfterZwj a uax29:WordBreakValue , gufo:AbstractIndividual ;
+    rdfs:label "Glue_After_Zwj"@en ;
+    rdfs:comment "Word-break value still named by the table. The property-value table marks this value obsolete and unused."@en .
+
+uax29:wbEBaseGaz a uax29:WordBreakValue , gufo:AbstractIndividual ;
+    rdfs:label "E_Base_GAZ"@en ;
+    rdfs:comment "Word-break value still named by the table. The property-value table marks this value obsolete and unused."@en .
+
+uax29:wbWSegSpace a uax29:WordBreakValue , gufo:AbstractIndividual ;
+    rdfs:label "WSegSpace"@en ;
+    rdfs:comment "Word-break value for a space that separates words."@en .
+
+
+uax29:SentenceBreakValue a owl:Class , gufo:AbstractIndividualType ;
+    rdfs:subClassOf gufo:AbstractIndividual ;
+    rdfs:label "sentence break value"@en ;
+    skos:definition "A value name of the sentence-break property in this annex."@en ;
+    rdfs:comment "Particular: abstract individual. Stereotype: gufo:AbstractIndividualType. The table names these values. Any is a rule-side wildcard and is not one of them. The code-point assignment is the cited character database."@en ;
+    cov:clauseNumber "5-1-default-sentence-boundary-specification" ;
+    owl:equivalentClass [ a owl:Class ; owl:oneOf ( uax29:sbCR uax29:sbLF uax29:sbExtend uax29:sbSep uax29:sbFormat uax29:sbSp uax29:sbLower uax29:sbUpper uax29:sbOLetter uax29:sbNumeric uax29:sbATerm uax29:sbSContinue uax29:sbSTerm uax29:sbClose ) ] .
+
+[] a owl:AllDifferent ;
+    owl:members ( uax29:sbCR uax29:sbLF uax29:sbExtend uax29:sbSep uax29:sbFormat uax29:sbSp uax29:sbLower uax29:sbUpper uax29:sbOLetter uax29:sbNumeric uax29:sbATerm uax29:sbSContinue uax29:sbSTerm uax29:sbClose ) .
+
+
+uax29:sbCR a uax29:SentenceBreakValue , gufo:AbstractIndividual ;
+    rdfs:label "CR"@en ;
+    rdfs:comment "Sentence-break value for carriage return."@en .
+
+uax29:sbLF a uax29:SentenceBreakValue , gufo:AbstractIndividual ;
+    rdfs:label "LF"@en ;
+    rdfs:comment "Sentence-break value for line feed."@en .
+
+uax29:sbExtend a uax29:SentenceBreakValue , gufo:AbstractIndividual ;
+    rdfs:label "Extend"@en ;
+    rdfs:comment "Sentence-break value for an extender, including zero width joiner."@en .
+
+uax29:sbSep a uax29:SentenceBreakValue , gufo:AbstractIndividual ;
+    rdfs:label "Sep"@en ;
+    rdfs:comment "Sentence-break value for a paragraph separator."@en .
+
+uax29:sbFormat a uax29:SentenceBreakValue , gufo:AbstractIndividual ;
+    rdfs:label "Format"@en ;
+    rdfs:comment "Sentence-break value for a format character other than zero width non-joiner and zero width joiner."@en .
+
+uax29:sbSp a uax29:SentenceBreakValue , gufo:AbstractIndividual ;
+    rdfs:label "Sp"@en ;
+    rdfs:comment "Sentence-break value for whitespace that is not a separator, CR, or LF."@en .
+
+uax29:sbLower a uax29:SentenceBreakValue , gufo:AbstractIndividual ;
+    rdfs:label "Lower"@en ;
+    rdfs:comment "Sentence-break value for a lowercase letter the table does not exclude."@en .
+
+uax29:sbUpper a uax29:SentenceBreakValue , gufo:AbstractIndividual ;
+    rdfs:label "Upper"@en ;
+    rdfs:comment "Sentence-break value for an uppercase or titlecase letter the table does not exclude."@en .
+
+uax29:sbOLetter a uax29:SentenceBreakValue , gufo:AbstractIndividual ;
+    rdfs:label "OLetter"@en ;
+    rdfs:comment "Sentence-break value for an alphabetic character that is neither upper nor lower nor an extender."@en .
+
+uax29:sbNumeric a uax29:SentenceBreakValue , gufo:AbstractIndividual ;
+    rdfs:label "Numeric"@en ;
+    rdfs:comment "Sentence-break value for a numeric character."@en .
+
+uax29:sbATerm a uax29:SentenceBreakValue , gufo:AbstractIndividual ;
+    rdfs:label "ATerm"@en ;
+    rdfs:comment "Sentence-break value for an ambiguous terminator such as full stop."@en .
+
+uax29:sbSContinue a uax29:SentenceBreakValue , gufo:AbstractIndividual ;
+    rdfs:label "SContinue"@en ;
+    rdfs:comment "Sentence-break value for a character that can continue a sentence after a terminator."@en .
+
+uax29:sbSTerm a uax29:SentenceBreakValue , gufo:AbstractIndividual ;
+    rdfs:label "STerm"@en ;
+    rdfs:comment "Sentence-break value for a sentence terminator that is not an ambiguous terminator."@en .
+
+uax29:sbClose a uax29:SentenceBreakValue , gufo:AbstractIndividual ;
+    rdfs:label "Close"@en ;
+    rdfs:comment "Sentence-break value for closing punctuation that is not itself a terminator."@en .
+

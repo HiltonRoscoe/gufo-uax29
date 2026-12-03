@@ -1,0 +1,44 @@
+FILE references/tr29-49.html
+SECTIONS
+unicode-standard-annex-29		Unicode® Standard Annex #29
+unicode-text-segmentation		Unicode Text Segmentation
+summary	unicode-text-segmentation	Summary
+status	unicode-text-segmentation	Status
+contents	unicode-text-segmentation	Contents
+1-introduction	unicode-text-segmentation	    1  Introduction    
+1-1-notation	1-introduction	    1.1  Notation    
+1-2-rule-constraints	1-introduction	    1.2  Rule     Constraints    
+2-conformance	unicode-text-segmentation	    2  Conformance    
+3-grapheme-cluster-boundaries	unicode-text-segmentation	    3  Grapheme Cluster Boundaries    
+3-1-default-grapheme-cluster-boundary-specification	3-grapheme-cluster-boundaries	    3.1  Default Grapheme Cluster     Boundary Specification    
+3-1-1-grapheme-cluster-boundary-rules	3-1-default-grapheme-cluster-boundary-specification	    3.1.1  Grapheme Cluster     Boundary Rules    
+4-word-boundaries	unicode-text-segmentation	    4  Word     Boundaries    
+4-1-default-word-boundary-specification	4-word-boundaries	    4.1  Default     Word Boundary Specification    
+4-1-1-default-word-boundary-rules	4-1-default-word-boundary-specification	    4.1.1  Default Word     Boundary Rules    
+4-2-non-default-word-boundaries	4-word-boundaries	    4.2  Non-default Word Boundaries    
+4-2-1-hyphens	4-2-non-default-word-boundaries	4.2.1  Hyphens 
+4-2-2-apostrophe	4-2-non-default-word-boundaries	4.2.2  Apostrophe 
+4-2-3-colon	4-2-non-default-word-boundaries	4.2.3  Colon 
+4-2-4-identifiers	4-2-non-default-word-boundaries	4.2.4  Identifiers 
+4-2-5-scripts	4-2-non-default-word-boundaries	4.2.5  Scripts 
+4-2-6-other-tailorings	4-2-non-default-word-boundaries	4.2.6  Other Tailorings 
+4-3-name-validation	4-word-boundaries	    4.3  Name     Validation    
+5-sentence-boundaries	unicode-text-segmentation	    5  Sentence     Boundaries    
+5-1-default-sentence-boundary-specification	5-sentence-boundaries	    5.1  Default Sentence Boundary     Specification    
+5-1-1-sentence-boundary-rules	5-1-default-sentence-boundary-specification	    5.1.1  Sentence Boundary Rules    
+6-implementation-notes	unicode-text-segmentation	    6  Implementation     Notes    
+6-1-normalization	6-implementation-notes	    6.1  Normalization    
+6-2-replacing-ignore-rules	6-implementation-notes	    6.2  Replacing Ignore Rules    
+6-3-state-machines	6-implementation-notes	  6.3  State Machines 
+6-4-random-access	6-implementation-notes	    6.4  Random Access    
+6-5-tailoring	6-implementation-notes	    6.5  Tailoring    
+7-testing	unicode-text-segmentation	    7  Testing    
+8-hangul-syllable-boundary-determination	unicode-text-segmentation	    8  Hangul Syllable     Boundary Determination    
+8-1-standard-korean-syllables	8-hangul-syllable-boundary-determination	    8.1  Standard Korean Syllables    
+8-2-transforming-into-standard-korean-syllables	8-hangul-syllable-boundary-determination	    8.2  Transforming     into Standard Korean Syllables    
+acknowledgments	unicode-text-segmentation	     Acknowledgments    
+references	unicode-text-segmentation	     References    
+modifications	unicode-text-segmentation	     Modifications    
+revision-49	modifications	Revision 49
+PRODUCTIONS
+PROVISIONS

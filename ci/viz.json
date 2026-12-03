@@ -1,0 +1,7 @@
+{
+  "title": "gufo-uax29",
+  "modules": {
+    "foundational": "foundational.ttl",
+    "segmentation": "segmentation.ttl"
+  }
+}
